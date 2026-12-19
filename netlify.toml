@@ -1,0 +1,15 @@
+# Static demo hosting on Netlify (the app runs with ssr: false).
+[build]
+  command = "npm run generate"
+  # `nuxt generate` writes the site to dist/ (on Netlify) or links dist/ to .output/public (locally).
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+# Single-page app fallback: serve the app shell for routes with no generated file,
+# e.g. /orders/ord_123 opened directly or refreshed. Real files are still served first.
+[[redirects]]
+  from = "/*"
+  to = "/200.html"
+  status = 200
