@@ -14,6 +14,9 @@
  *  - ochre-500 #B87524 on white: 3.7:1 (marks, stripes, dots only; never body text)
  *  - ochre-700 #8A5416 on white: 6.3:1 (amber text)
  */
+/* Short laptop screens (e.g. 1366×768): tighter vertical rhythm on the sign-in page. */
+@custom-variant short (@media (max-height: 820px));
+
 @theme static {
   /* Typography */
   --font-sans: 'IBM Plex Sans', ui-sans-serif, system-ui, sans-serif;
@@ -62,6 +65,14 @@
   --color-ochre-800: #6b4112;
   --color-ochre-900: #4f300d;
   --color-ochre-950: #2e1c07;
+
+  /* Mint: brand highlight on the sign-in page only (not a status colour) */
+  --color-mint-100: #dcf7ea;
+  --color-mint-200: #c9f2e2;
+  --color-mint-300: #a8f0cb;
+  --color-mint-400: #7fdcb0;
+  /* Deep teal behind the sign-in illustration (matches its sky) */
+  --color-brand-night: #034541;
 
   /* Leaf: success */
   --color-leaf-50: #edf6f1;

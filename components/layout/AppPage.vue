@@ -6,10 +6,13 @@ withDefaults(defineProps<{
   /** Parent route for detail pages; shows a back button before the title. */
   backTo?: string
   backLabel?: string
+  /** One short line under the title, e.g. what this page is for */
+  subtitle?: string
 }>(), {
   isFullHeight: false,
   backTo: undefined,
   backLabel: 'Back',
+  subtitle: undefined,
 })
 
 const { isMockMode } = useApi()
@@ -35,9 +38,17 @@ const { isMockMode } = useApi()
           class="-ms-2 -me-1"
           :aria-label="backLabel"
         />
-        <h1 class="min-w-0 flex-1 truncate text-lg font-semibold tracking-tight text-highlighted">
-          {{ title }}
-        </h1>
+        <div class="min-w-0 flex-1">
+          <h1 class="truncate text-lg font-semibold tracking-tight text-highlighted">
+            {{ title }}
+          </h1>
+          <p
+            v-if="subtitle"
+            class="text-sm text-muted"
+          >
+            {{ subtitle }}
+          </p>
+        </div>
         <span
           v-if="isMockMode"
           class="hidden items-center gap-1.5 rounded-sm bg-ink-100 px-1.5 py-0.5 text-xs text-ink-600 sm:inline-flex"

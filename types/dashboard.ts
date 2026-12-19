@@ -23,3 +23,14 @@ export interface DashboardSummary {
    */
   orderActivity?: OrderActivityPoint[]
 }
+
+/** One figure in a dashboard's stat strip. */
+export interface DashboardStatCell {
+  label: string
+  /** Formatted figure, or null while its data is still loading */
+  value: string | null
+  unit?: string
+  needsAttention?: boolean
+  /** Optional link to the list behind the figure */
+  to?: string | { path: string, query?: Record<string, string> }
+}

@@ -3,10 +3,10 @@ import type { PaginatedResponse } from '~/types/api'
 import type { Product, ProductListParams } from '~/types/product'
 
 /** Server-side filtered, paginated catalogue; refetches whenever the params change. */
-export function useProducts(params: Ref<ProductListParams>) {
+export function useProducts(params: Ref<ProductListParams>, cacheKey = 'products:list') {
   const api = useApi()
   const query = useAsyncData(
-    'products:list',
+    cacheKey,
     () => api.get<PaginatedResponse<Product>>(API_ROUTES.products, { ...params.value }),
     {
       // Compare by value: route objects are replaced during navigation even when the filters are unchanged.

@@ -47,7 +47,8 @@ In mock mode the login page offers the two demo accounts (no password); the choi
 assets/css/        Tailwind + Nuxt UI theme (brand green palette)
 components/
   common/          SectionPanel, StatusBadge, EmptyState, ErrorState, ConfirmDialog
-  dashboard/       DashboardStats, IncomingQueue, OrderActivityChart, RecentOrdersTable, LowStockList
+  dashboard/       ClerkDashboard (Order desk), ManagerDashboard (Inventory overview), DashboardStats,
+                   RequestList, RequestPreview, OrderWorklist, StockLevels, StockUpdatePanel
   inbox/           VoiceNotePlayer
   layout/          AppTopNav, AppSidebar, AppLogo, AppNavigation, NavCount, AppUserMenu, AppPage, MobileNavDrawer
 composables/       useApi, useConversations, useDashboard, useNavigation, useExclusiveAudio,
@@ -60,6 +61,22 @@ stores/            session (user, token, permissions)
 types/             API contracts grouped by feature
 utils/             formatting, ApiError normalization
 ```
+
+## Role-based home dashboards
+
+`pages/index.vue` shows a different home per role, following the PRD's split of duties. It only changes what is shown first; FastAPI still enforces permissions.
+
+| | Order desk (order clerk: "reviews orders and handles exceptions") | Inventory overview (inventory manager: "manages products, prices, stock and orders") |
+|---|---|---|
+| Figures | Needs clarification · Unread messages · Awaiting retailer · Ready to fulfil | Low-stock products · Catalogue products · Orders to fulfil · Confirmed value |
+| Main | Incoming requests (open drafts, clarification first) · Ready to fulfil (each row links to the order to review) | Stock levels: search, All / Low stock, 6 per page |
+| Side (≥ 1280 px) | Selected request: latest voice note and transcript, order draft with flagged items, open question, reply box | Update stock for the selected product |
+| Narrow screens | Tapping a request opens it in the Inbox | Tapping a product opens the update in a slide-over |
+
+- **Clerks clarify, retailers confirm.** The request panel only sends replies (`POST /conversations/:id/messages`); suggested replies are the draft's `clarificationQuestions`. Nothing there confirms an order.
+- **Stock updates send the counted units on hand** (`PATCH /products/:id` with `{ stockUnits }`), after a confirmation dialog. The "+N units from the current count" hint is display only. A "stock received" (+N) flow needs a backend endpoint that applies the delta, so the frontend never computes stock.
+- **No product photos.** The catalogue dataset has no image URLs.
+- **No extra endpoints.** Counts come from list `total`s (`GET /orders?status=confirmed|ready`, `GET /products?pageSize=1`) and `GET /dashboard/summary`. Orders list newest first; a backend sort (oldest confirmed first) would suit fulfilment better.
 
 ## API layer
 
@@ -76,7 +93,7 @@ utils/             formatting, ApiError normalization
 | Method | Path | Response |
 |---|---|---|
 | GET | `/me` | `SessionUser` `{ id, fullName, email, role }` for the Supabase user in the bearer token; `403` if the account is not dashboard staff |
-| GET | `/dashboard/summary` | `DashboardSummary` (`orderActivity` optional; the chart is hidden if it is missing) |
+| GET | `/dashboard/summary` | `DashboardSummary` (the dashboards use `needsClarificationCount`, `lowStockProducts`, `confirmedOrderValue`) |
 | GET | `/conversations` | `Conversation[]` (includes provisional `activeOrder`, `pendingQuestion`, `latestVoiceNote`; requested from backend) |
 | GET | `/conversations/:id/messages?since=` | `Message[]`; with `since` (ISO time) returns only messages created or updated after it, used by 4 s polling. `Message.updatedAt` is provisional |
 | POST | `/conversations/:id/messages` | body `{ text }` → staff reply `Message` (provisional; 422 on empty text) |

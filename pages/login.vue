@@ -21,9 +21,11 @@ const errorMessage = ref<string | null>(null)
 // Notices from the auth layer (expired session, no access) show until the next attempt.
 const notice = computed(() => errorMessage.value ?? sessionStore.authNotice)
 
-const canSubmit = computed(() =>
-  !isSubmitting.value && email.value.trim().length > 0 && (isMockMode || password.value.length > 0),
-)
+function getMissingFieldMessage(): string | null {
+  if (email.value.trim().length === 0) return 'Enter your email address.'
+  if (!isMockMode && password.value.length === 0) return 'Enter your password.'
+  return null
+}
 
 async function completeSignIn(action: () => Promise<void>) {
   isSubmitting.value = true
@@ -42,7 +44,12 @@ async function completeSignIn(action: () => Promise<void>) {
 }
 
 function submit() {
-  if (!canSubmit.value) return
+  if (isSubmitting.value) return
+  const missingFieldMessage = getMissingFieldMessage()
+  if (missingFieldMessage) {
+    errorMessage.value = missingFieldMessage
+    return
+  }
   void completeSignIn(() => $auth.signIn(email.value, password.value))
 }
 
@@ -56,125 +63,150 @@ function togglePasswordVisibility() {
 </script>
 
 <template>
-  <div class="w-full max-w-sm">
-    <div class="rounded-lg border border-default bg-default">
-      <div class="border-b border-default px-6 pt-6 pb-5">
-        <h1 class="text-lg font-semibold tracking-tight text-highlighted">
-          Sign in
-        </h1>
-        <p class="mt-1 text-sm text-muted">
-          Distributor dashboard for order clerks and inventory managers.
-        </p>
-      </div>
+  <div class="grid min-h-dvh bg-[#fafbf8] lg:grid-cols-[minmax(0,52fr)_minmax(0,48fr)]">
+    <AuthBrandPanel class="px-6 pt-6 pb-7 sm:px-10 sm:pt-9 lg:px-14 lg:pt-12 xl:px-20 lg:short:pt-8" />
 
-      <form
-        class="space-y-4 px-6 py-5"
-        novalidate
-        @submit.prevent="submit"
-      >
-        <UAlert
-          v-if="notice"
-          color="warning"
-          variant="subtle"
-          icon="i-lucide-circle-alert"
-          :description="notice"
-          role="alert"
-        />
-
-        <UFormField
-          label="Email"
-          name="email"
-        >
-          <UInput
-            v-model="email"
-            type="email"
-            autocomplete="username"
-            inputmode="email"
-            placeholder="you@distributor.pk"
-            class="w-full"
-            autofocus
+    <main class="flex items-start justify-center px-5 py-8 sm:py-12 lg:items-center lg:px-12">
+      <div class="w-full max-w-md">
+        <p class="flex items-center gap-3 text-sm font-semibold tracking-[0.18em] text-petrol-500 uppercase">
+          <UIcon
+            name="i-lucide-warehouse"
+            class="size-7"
+            aria-hidden="true"
           />
-        </UFormField>
+          Distributor portal
+        </p>
+        <h1 class="mt-5 text-3xl font-bold tracking-tight text-highlighted sm:text-4xl">
+          Welcome back
+        </h1>
+        <p class="mt-2 text-muted">
+          Sign in to manage orders and inventory.
+        </p>
 
-        <UFormField
-          v-if="!isMockMode"
-          label="Password"
-          name="password"
+        <form
+          class="mt-7 space-y-5"
+          novalidate
+          @submit.prevent="submit"
         >
-          <UInput
-            v-model="password"
-            :type="isPasswordVisible ? 'text' : 'password'"
-            autocomplete="current-password"
-            class="w-full"
-            :ui="{ trailing: 'pe-1' }"
+          <UAlert
+            v-if="notice"
+            color="warning"
+            variant="subtle"
+            icon="i-lucide-circle-alert"
+            :description="notice"
+            role="alert"
+          />
+
+          <UFormField
+            label="Email address"
+            name="email"
+            :ui="{ label: 'font-semibold text-highlighted' }"
           >
-            <template #trailing>
-              <UButton
-                color="neutral"
-                variant="link"
-                size="sm"
-                :icon="isPasswordVisible ? 'i-lucide-eye-off' : 'i-lucide-eye'"
-                :aria-label="isPasswordVisible ? 'Hide password' : 'Show password'"
-                :aria-pressed="isPasswordVisible"
-                @click="togglePasswordVisibility"
-              />
-            </template>
-          </UInput>
-        </UFormField>
+            <UInput
+              v-model="email"
+              type="email"
+              size="xl"
+              icon="i-lucide-mail"
+              autocomplete="username"
+              inputmode="email"
+              placeholder="you@distributor.pk"
+              class="w-full"
+              autofocus
+            />
+          </UFormField>
 
-        <UButton
-          type="submit"
-          block
-          label="Sign in"
-          :loading="isSubmitting"
-          :disabled="!canSubmit"
-        />
-
-        <p
-          v-if="!isMockMode"
-          class="text-xs text-muted"
-        >
-          Forgot your password? Ask your administrator to reset it.
-        </p>
-      </form>
-
-      <div
-        v-if="isMockMode"
-        class="rounded-b-lg border-t border-default bg-[#fafaf7] px-6 py-4"
-      >
-        <p class="eyebrow">
-          Demo accounts
-        </p>
-        <p class="mt-1 text-xs text-muted">
-          Demo data mode: no password needed. Supabase sign-in is used when the backend is connected.
-        </p>
-        <ul class="mt-3 space-y-2">
-          <li
-            v-for="user in MOCK_USERS"
-            :key="user.id"
+          <UFormField
+            v-if="!isMockMode"
+            label="Password"
+            name="password"
+            :ui="{ label: 'font-semibold text-highlighted' }"
           >
-            <button
-              type="button"
-              class="flex w-full items-center gap-3 rounded-md border border-default bg-default px-3 py-2 text-left transition-colors hover:border-petrol-200 hover:bg-petrol-50 focus-visible:outline-2 focus-visible:outline-primary disabled:opacity-60"
-              :disabled="isSubmitting"
-              @click="continueAsDemoUser(user)"
+            <UInput
+              v-model="password"
+              :type="isPasswordVisible ? 'text' : 'password'"
+              size="xl"
+              icon="i-lucide-lock"
+              autocomplete="current-password"
+              class="w-full"
+              :ui="{ trailing: 'pe-1' }"
             >
-              <span
-                class="flex size-8 shrink-0 items-center justify-center rounded-md bg-ink-100 text-xs font-semibold text-ink-700"
-                aria-hidden="true"
-              >{{ getInitials(user.fullName) }}</span>
-              <span class="min-w-0 flex-1">
-                <span class="block text-sm font-medium text-highlighted">{{ ROLE_LABELS[user.role] }}</span>
-                <span class="block truncate text-xs text-muted">{{ user.fullName }} · {{ user.email }}</span>
-              </span>
-              <UIcon
-                name="i-lucide-arrow-right"
-                class="size-4 text-muted"
-              />
-            </button>
-          </li>
-        </ul>
+              <template #trailing>
+                <UButton
+                  color="neutral"
+                  variant="link"
+                  size="sm"
+                  :icon="isPasswordVisible ? 'i-lucide-eye-off' : 'i-lucide-eye'"
+                  :aria-label="isPasswordVisible ? 'Hide password' : 'Show password'"
+                  :aria-pressed="isPasswordVisible"
+                  @click="togglePasswordVisibility"
+                />
+              </template>
+            </UInput>
+          </UFormField>
+
+          <UButton
+            type="submit"
+            block
+            size="xl"
+            label="Sign in"
+            trailing-icon="i-lucide-arrow-right"
+            class="bg-brand-night font-semibold hover:bg-petrol-700"
+            :loading="isSubmitting"
+          />
+
+          <p
+            v-if="!isMockMode"
+            class="text-sm text-muted"
+          >
+            Forgot your password? Ask your administrator to reset it.
+          </p>
+        </form>
+
+        <template v-if="isMockMode">
+          <div
+            class="my-7 flex items-center gap-4 text-sm text-muted"
+            role="separator"
+          >
+            <span class="h-px flex-1 bg-ink-200" />
+            Or try a demo account
+            <span class="h-px flex-1 bg-ink-200" />
+          </div>
+
+          <ul class="space-y-3">
+            <li
+              v-for="(user, index) in MOCK_USERS"
+              :key="user.id"
+            >
+              <button
+                type="button"
+                class="flex w-full items-center gap-4 rounded-lg border border-default bg-default px-4 py-3 text-left transition-colors hover:border-petrol-300 hover:bg-petrol-50/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:opacity-60"
+                :disabled="isSubmitting"
+                :aria-label="`Continue as ${ROLE_LABELS[user.role]}, ${user.fullName}`"
+                @click="continueAsDemoUser(user)"
+              >
+                <span
+                  class="flex size-11 shrink-0 items-center justify-center rounded-md text-base font-bold"
+                  :class="index % 2 === 0 ? 'bg-mint-200 text-petrol-600' : 'bg-ochre-100 text-ochre-800'"
+                  aria-hidden="true"
+                >{{ getInitials(user.fullName) }}</span>
+                <span class="min-w-0 flex-1">
+                  <span class="block font-semibold text-highlighted">{{ ROLE_LABELS[user.role] }}</span>
+                  <span class="block truncate text-sm text-muted">{{ user.fullName }}</span>
+                </span>
+                <UIcon
+                  name="i-lucide-chevron-right"
+                  class="size-5 text-muted"
+                  aria-hidden="true"
+                />
+              </button>
+            </li>
+          </ul>
+
+          <p class="mt-6 text-center text-sm text-muted">
+            Demo accounts don’t require a password.
+          </p>
+        </template>
       </div>
-    </div>
+    </main>
   </div>
 </template>
