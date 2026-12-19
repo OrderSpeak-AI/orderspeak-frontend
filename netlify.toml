@@ -7,9 +7,5 @@
 [build.environment]
   NODE_VERSION = "22"
 
-# Single-page app fallback: serve the app shell for routes with no generated file,
-# e.g. /orders/ord_123 opened directly or refreshed. Real files are still served first.
-[[redirects]]
-  from = "/*"
-  to = "/200.html"
-  status = 200
+# The single-page app fallback lives in public/_redirects: Nuxt writes its own 404
+# catch-all to _redirects otherwise, and _redirects rules take priority over this file.
