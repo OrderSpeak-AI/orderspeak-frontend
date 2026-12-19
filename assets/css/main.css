@@ -1,0 +1,164 @@
+@import "tailwindcss";
+@import "@nuxt/ui";
+
+/*
+ * OrderSpeak AI design tokens
+ * ---------------------------------------------------------------------------
+ * Ramps are anchored on the brand hexes at step 500 (Nuxt UI's light-mode step),
+ * so `primary`, `success`, `warning`, `error` resolve to the exact brand values.
+ *
+ * Contrast notes (WCAG, measured):
+ *  - ink-900 #182524 on white: 15.8:1 (primary text)
+ *  - ink-500 #687572 on white: 4.8:1  (secondary text: use on white surfaces only;
+ *    on the off-white page background it is 4.36:1, so use ink-600 there)
+ *  - ochre-500 #B87524 on white: 3.7:1 (marks, stripes, dots only; never body text)
+ *  - ochre-700 #8A5416 on white: 6.3:1 (amber text)
+ */
+@theme static {
+  /* Typography */
+  --font-sans: 'IBM Plex Sans', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, 'SFMono-Regular', monospace;
+
+  /* Layout */
+  --spacing-header: 3.5rem;
+  --spacing-sidebar: 15rem;
+  --container-content: 90rem;
+
+  /* Deep Petrol: primary, navigation, selected states */
+  --color-petrol-50: #eef5f4;
+  --color-petrol-100: #d5e6e4;
+  --color-petrol-200: #aecdca;
+  --color-petrol-300: #7faeaa;
+  --color-petrol-400: #3f7a78;
+  --color-petrol-500: #174d4d;
+  --color-petrol-600: #103b3b;
+  --color-petrol-700: #0d3030;
+  --color-petrol-800: #0a2626;
+  --color-petrol-900: #071c1c;
+  --color-petrol-950: #041212;
+
+  /* Warm ink neutrals: text, borders, surfaces */
+  --color-ink-50: #f5f4f0;
+  --color-ink-100: #efeee9;
+  --color-ink-200: #e1e5df;
+  --color-ink-300: #cdd3cc;
+  --color-ink-400: #9aa4a1;
+  --color-ink-500: #687572;
+  --color-ink-600: #515d5b;
+  --color-ink-700: #3a4645;
+  --color-ink-800: #263332;
+  --color-ink-900: #182524;
+  --color-ink-950: #0e1716;
+
+  /* Burnt Amber: attention / warning (use sparingly) */
+  --color-ochre-50: #fbf4ea;
+  --color-ochre-100: #f5e4cc;
+  --color-ochre-200: #ebc99a;
+  --color-ochre-300: #dca762;
+  --color-ochre-400: #c98b3b;
+  --color-ochre-500: #b87524;
+  --color-ochre-600: #9a611c;
+  --color-ochre-700: #8a5416;
+  --color-ochre-800: #6b4112;
+  --color-ochre-900: #4f300d;
+  --color-ochre-950: #2e1c07;
+
+  /* Leaf: success */
+  --color-leaf-50: #edf6f1;
+  --color-leaf-100: #d3eadd;
+  --color-leaf-200: #a7d4bb;
+  --color-leaf-300: #73b893;
+  --color-leaf-400: #439a6f;
+  --color-leaf-500: #287a55;
+  --color-leaf-600: #216446;
+  --color-leaf-700: #1b5139;
+  --color-leaf-800: #153f2d;
+  --color-leaf-900: #0f2e21;
+  --color-leaf-950: #081a12;
+
+  /* Brick: error / cancelled */
+  --color-brick-50: #fbefee;
+  --color-brick-100: #f5d9d8;
+  --color-brick-200: #ebb3b2;
+  --color-brick-300: #dc8987;
+  --color-brick-400: #cb6461;
+  --color-brick-500: #b94a48;
+  --color-brick-600: #9c3d3b;
+  --color-brick-700: #7f3230;
+  --color-brick-800: #622725;
+  --color-brick-900: #461c1b;
+  --color-brick-950: #2a1010;
+
+  /* Steel: informational (awaiting retailer) */
+  --color-steel-50: #f0f4f5;
+  --color-steel-100: #dce5e8;
+  --color-steel-200: #b9cbd1;
+  --color-steel-300: #90abb4;
+  --color-steel-400: #6a8893;
+  --color-steel-500: #4a6670;
+  --color-steel-600: #3d555d;
+  --color-steel-700: #31444b;
+  --color-steel-800: #253439;
+  --color-steel-900: #1a2428;
+  --color-steel-950: #0f1518;
+}
+
+/* Semantic surface & text tokens consumed by Nuxt UI (light only) */
+:root {
+  --ui-bg: #ffffff;                              /* Surface */
+  --ui-bg-muted: var(--color-ink-50);            /* App background #F5F4F0 */
+  --ui-bg-elevated: var(--color-ink-100);        /* Hover / skeleton */
+  --ui-bg-accented: var(--color-ink-200);
+  --ui-bg-inverted: var(--color-ink-900);
+
+  --ui-border: var(--color-ink-200);             /* #E1E5DF */
+  --ui-border-muted: #ebede8;
+  --ui-border-accented: var(--color-ink-300);
+  --ui-border-inverted: var(--color-ink-900);
+
+  --ui-text-highlighted: var(--color-ink-900);   /* #182524 */
+  --ui-text: var(--color-ink-800);
+  --ui-text-toned: var(--color-ink-600);
+  --ui-text-muted: var(--color-ink-500);         /* #687572 */
+  --ui-text-dimmed: var(--color-ink-400);
+  --ui-text-inverted: #ffffff;
+
+  /* 4px base → sm 4px, md 6px (controls), lg 8px (panels) */
+  --ui-radius: 0.25rem;
+}
+
+@layer base {
+  html {
+    font-size: 16px;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    color: var(--ui-text);
+    background: var(--ui-bg-muted);
+  }
+
+  ::selection {
+    background: var(--color-petrol-100);
+    color: var(--color-petrol-700);
+  }
+}
+
+@layer utilities {
+  /* Figures: prices, quantities, statistics */
+  .figure {
+    font-variant-numeric: tabular-nums lining-nums;
+    font-feature-settings: "tnum" 1, "lnum" 1;
+  }
+
+  /* Small all-caps label used sparingly for column/stat captions */
+  .eyebrow {
+    font-size: 0.6875rem;
+    line-height: 1rem;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--ui-text-muted);
+  }
+}
