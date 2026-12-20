@@ -105,18 +105,21 @@ const WAVEFORM = [3, 5, 4, 7, 5, 9, 6, 11, 7, 5, 8, 12, 9, 6, 10, 14, 8, 5, 7, 1
       </div>
     </div>
 
-    <!-- Market illustration, anchored to the bottom; the order card overlaps its top edge -->
+    <!--
+      Market illustration, anchored to the bottom at full width (height ≈ 29% of the width).
+      Small screens: a strip under the tagline. Desktop: the order card overlaps its faded top edge.
+    -->
     <img
       src="/images/login-market.webp"
       alt=""
       width="869"
       height="253"
-      loading="lazy"
       decoding="async"
-      class="pointer-events-none absolute inset-x-0 bottom-0 -z-10 hidden w-full select-none lg:block"
+      class="pointer-events-none absolute inset-x-0 bottom-0 -z-10 w-full select-none"
     >
+    <!-- Reserves room for the strip (minus its faded top and the panel's bottom padding) -->
     <div
-      class="hidden min-h-24 flex-1 lg:block"
+      class="h-[22vw] shrink-0 sm:h-[26vw] lg:h-auto lg:min-h-24 lg:flex-1"
       aria-hidden="true"
     />
   </section>
