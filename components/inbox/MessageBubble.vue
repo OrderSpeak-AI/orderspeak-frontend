@@ -17,9 +17,9 @@ const processingLabel = computed(() => {
 })
 
 const bubbleClass = computed(() => {
-  if (props.message.sender === 'staff') return 'bg-petrol-500 text-white rounded-tr-sm'
-  if (props.message.sender === 'assistant') return 'bg-petrol-50 text-ink-900 border border-petrol-100 rounded-tr-sm'
-  return 'bg-default text-ink-900 border border-default rounded-tl-sm'
+  if (props.message.sender === 'staff') return 'bg-petrol-500 text-white rounded-se-sm'
+  if (props.message.sender === 'assistant') return 'bg-petrol-50 text-ink-900 border border-petrol-100 rounded-se-sm'
+  return 'bg-default text-ink-900 border border-default rounded-ss-sm'
 })
 </script>
 
@@ -47,9 +47,12 @@ const bubbleClass = computed(() => {
           class="mt-2 border-t border-default pt-2"
         >
           <p class="eyebrow mb-0.5 text-ink-600">
-            Transcript
+            {{ $t('inbox.transcript') }}
           </p>
-          <p class="whitespace-pre-line">
+          <p
+            class="whitespace-pre-line"
+            dir="auto"
+          >
             {{ message.transcript }}
           </p>
         </div>
@@ -66,6 +69,7 @@ const bubbleClass = computed(() => {
       <p
         v-else
         class="whitespace-pre-line"
+        dir="auto"
       >
         {{ message.text }}
       </p>

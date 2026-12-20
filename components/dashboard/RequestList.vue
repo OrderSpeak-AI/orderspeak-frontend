@@ -54,8 +54,8 @@ function getDetail(conversation: Conversation): string {
     parts.push(conversation.pendingQuestion)
   }
   else if (order) {
-    parts.push(`${order.itemCount} ${order.itemCount === 1 ? 'item' : 'items'}`)
-    if (order.total !== null) parts.push(`PKR ${formatNumber(order.total)}`)
+    parts.push(translatePlural('units.item', order.itemCount))
+    if (order.total !== null) parts.push(formatCurrency(order.total))
   }
   return parts.join(' · ')
 }
@@ -71,8 +71,8 @@ function open(conversation: Conversation) {
 
 <template>
   <SectionPanel
-    title="Incoming requests"
-    :meta="conversations ? `${queue.length} open` : undefined"
+    :title="$t('dashboard.requests.title')"
+    :meta="conversations ? $t('common.open', { n: queue.length }) : undefined"
     is-flush
   >
     <ErrorState
@@ -102,8 +102,8 @@ function open(conversation: Conversation) {
 
     <EmptyState
       v-else-if="queue.length === 0"
-      title="No open requests"
-      description="New retailer messages and order drafts will appear here."
+      :title="$t('dashboard.requests.empty')"
+      :description="$t('dashboard.requests.emptyHint')"
     />
 
     <ul
@@ -116,14 +116,14 @@ function open(conversation: Conversation) {
       >
         <button
           type="button"
-          class="relative flex w-full items-center gap-3 rounded-md px-3 py-3 text-left transition-colors hover:bg-ink-50 focus-visible:outline-2 focus-visible:outline-primary"
+          class="relative flex w-full items-center gap-3 rounded-md px-3 py-3 text-start transition-colors hover:bg-ink-50 focus-visible:outline-2 focus-visible:outline-primary"
           :class="isWide && selectedId === conversation.id && 'bg-petrol-50 hover:bg-petrol-50'"
           :aria-current="isWide && selectedId === conversation.id ? 'true' : undefined"
           @click="open(conversation)"
         >
           <span
             v-if="isWide && selectedId === conversation.id"
-            class="absolute inset-y-1.5 left-0 w-1 rounded-full bg-petrol-500"
+            class="absolute inset-y-1.5 start-0 w-1 rounded-full bg-petrol-500"
             aria-hidden="true"
           />
           <span
@@ -139,13 +139,16 @@ function open(conversation: Conversation) {
               <span
                 v-if="conversation.unreadCount > 0"
                 class="sr-only"
-              >, {{ conversation.unreadCount }} unread</span>
+              >{{ $t('nav.unread', { n: conversation.unreadCount }) }}</span>
               <StatusBadge
                 v-if="conversation.activeDraftStatus"
                 :status="conversation.activeDraftStatus"
               />
             </span>
-            <span class="mt-0.5 block truncate text-xs text-muted">{{ getDetail(conversation) }}</span>
+            <span
+              class="mt-0.5 block truncate text-xs text-muted"
+              dir="auto"
+            >{{ getDetail(conversation) }}</span>
           </span>
           <span class="shrink-0 text-xs text-muted">{{ formatShortRelativeTime(conversation.lastMessageAt) }}</span>
           <UIcon

@@ -22,11 +22,11 @@ const WAVEFORM = [3, 5, 4, 7, 5, 9, 6, 11, 7, 5, 8, 12, 9, 6, 10, 14, 8, 5, 7, 1
       id="auth-tagline"
       class="mt-6 text-[28px] leading-[1.08] font-bold tracking-tight sm:mt-8 sm:text-4xl xl:text-5xl lg:short:mt-5 xl:short:text-[40px]"
     >
-      Voice notes in.<br>
-      <span class="text-mint-300">Confirmed orders out.</span>
+      {{ $t('brand.taglineIn') }}<br>
+      <span class="text-mint-300">{{ $t('brand.taglineOut') }}</span>
     </h2>
     <p class="mt-3 hidden max-w-lg text-[15px] leading-relaxed text-mint-100/85 sm:block">
-      Take orders in Urdu, Roman Urdu or English. Check prices and stock before the retailer confirms.
+      {{ $t('brand.subtitle') }}
     </p>
 
     <!-- Sample request → checked order; decorative -->
@@ -36,7 +36,7 @@ const WAVEFORM = [3, 5, 4, 7, 5, 9, 6, 11, 7, 5, 8, 12, 9, 6, 10, 14, 8, 5, 7, 1
     >
       <div class="max-w-[30rem] rounded-2xl border border-mint-300/40 bg-white/8 px-5 py-4 backdrop-blur-[2px] short:py-3">
         <p class="text-sm font-semibold">
-          Madina Kiryana
+          {{ $t('brand.sample.customer') }}
         </p>
         <div class="mt-2 flex items-center gap-3">
           <span class="flex size-8 shrink-0 items-center justify-center rounded-full bg-mint-300 text-brand-night">
@@ -56,14 +56,14 @@ const WAVEFORM = [3, 5, 4, 7, 5, 9, 6, 11, 7, 5, 8, 12, 9, 6, 10, 14, 8, 5, 7, 1
           </span>
           <span class="figure text-sm text-mint-100">0:09</span>
         </div>
-        <p class="mt-2 text-sm text-mint-100 italic">
-          “Pichlay haftay wala order bhej dein, bas oil double kar dein.”
+        <p class="mt-2 text-sm text-mint-100 italic rtl:text-base rtl:not-italic">
+          {{ $t('brand.sample.quote') }}
         </p>
       </div>
 
       <div class="relative ms-6 mt-1 flex items-start xl:ms-10">
         <svg
-          class="mt-1 h-16 w-14 shrink-0 text-mint-300 short:h-12"
+          class="mt-1 h-16 w-14 shrink-0 text-mint-300 short:h-12 rtl:-scale-x-100"
           viewBox="0 0 56 64"
           fill="none"
         >
@@ -81,25 +81,25 @@ const WAVEFORM = [3, 5, 4, 7, 5, 9, 6, 11, 7, 5, 8, 12, 9, 6, 10, 14, 8, 5, 7, 1
         <div class="mt-4 w-full max-w-[22rem] rounded-2xl bg-white px-5 py-4 short:mt-2 short:py-3 text-ink-900 shadow-xl shadow-black/25">
           <div class="flex items-center justify-between gap-3">
             <p class="font-semibold">
-              Order summary
+              {{ $t('brand.sample.summary') }}
             </p>
             <span class="rounded-full bg-ochre-100 px-2.5 py-0.5 text-xs font-medium text-ochre-800">
-              Awaiting retailer
+              {{ $t('orderStatus.ready.label') }}
             </span>
           </div>
           <ul class="mt-3 space-y-1.5 text-sm">
             <li class="flex justify-between gap-3">
-              <span>Knorr Chicken Noodles × 1 carton</span>
+              <span>{{ $t('brand.sample.item1') }}</span>
               <span class="figure">6,144</span>
             </li>
             <li class="flex justify-between gap-3">
-              <span>Sufi Cooking Oil 1 L × 6</span>
+              <span>{{ $t('brand.sample.item2') }}</span>
               <span class="figure">3,270</span>
             </li>
           </ul>
           <div class="mt-3 flex justify-between border-t border-ink-200 pt-2.5 font-semibold">
-            <span>Total</span>
-            <span class="figure">PKR 9,414</span>
+            <span>{{ $t('common.total') }}</span>
+            <span class="figure">{{ formatCurrency(9414) }}</span>
           </div>
         </div>
       </div>

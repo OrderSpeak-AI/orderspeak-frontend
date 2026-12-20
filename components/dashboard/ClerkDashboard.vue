@@ -10,6 +10,7 @@ import { toApiError } from '~/utils/apiError'
  * handling, so the page leads with retailer requests (previewed and answered in place on
  * wide screens) and confirmed orders waiting to be fulfilled.
  */
+const { t } = useI18n()
 const WORKLIST_SIZE = 5
 
 const { summary, conversations } = useDashboard()
@@ -51,19 +52,19 @@ const statCells = computed<DashboardStatCell[]>(() => {
   const needsClarification = summary.data.value?.needsClarificationCount ?? null
   return [
     {
-      label: 'Needs clarification',
+      label: t('dashboard.clerk.needsClarification'),
       value: formatCount(needsClarification),
       needsAttention: (needsClarification ?? 0) > 0,
       to: '/inbox',
     },
-    { label: 'Unread messages', value: formatCount(unreadCount.value), to: '/inbox' },
+    { label: t('dashboard.clerk.unreadMessages'), value: formatCount(unreadCount.value), to: '/inbox' },
     {
-      label: 'Awaiting retailer',
+      label: t('dashboard.clerk.awaitingRetailer'),
       value: formatCount(awaitingRetailer.data.value?.total),
       to: { path: '/orders', query: { status: ORDER_STATUSES.Ready } },
     },
     {
-      label: 'Ready to fulfil',
+      label: t('dashboard.clerk.readyToFulfil'),
       value: formatCount(readyToFulfil.data.value?.total),
       to: { path: '/orders', query: { status: ORDER_STATUSES.Confirmed } },
     },
@@ -84,14 +85,14 @@ function getErrorMessage(error: Ref<unknown>): string | null {
 </script>
 
 <template>
-  <AppPage title="Order desk">
+  <AppPage :title="$t('dashboard.clerk.title')">
     <template #actions>
       <UButton
         color="neutral"
         variant="outline"
         size="sm"
         icon="i-lucide-refresh-cw"
-        label="Refresh"
+        :label="$t('common.refresh')"
         :loading="isRefreshing"
         @click="refreshAll"
       />
@@ -99,14 +100,14 @@ function getErrorMessage(error: Ref<unknown>): string | null {
         to="/inbox"
         size="sm"
         trailing-icon="i-lucide-arrow-up-right"
-        label="Open inbox"
+        :label="$t('dashboard.clerk.openInbox')"
         class="hidden sm:inline-flex"
       />
     </template>
 
     <div class="space-y-4">
       <DashboardStats
-        label="Order desk figures"
+        :label="$t('dashboard.clerk.figures')"
         :cells="statCells"
       />
 
@@ -124,13 +125,13 @@ function getErrorMessage(error: Ref<unknown>): string | null {
           />
 
           <OrderWorklist
-            title="Ready to fulfil"
+            :title="$t('dashboard.clerk.readyToFulfil')"
             :orders="readyToFulfil.data.value?.items ?? null"
             :total="readyToFulfil.data.value?.total ?? null"
             :is-loading="readyToFulfil.status.value === 'pending'"
             :error-message="getErrorMessage(readyToFulfil.error)"
-            empty-title="Nothing to fulfil"
-            empty-description="Orders appear here once the retailer confirms and stock is reserved."
+            :empty-title="$t('dashboard.clerk.nothingToFulfil')"
+            :empty-description="$t('dashboard.clerk.nothingToFulfilHint')"
             :view-all-to="{ path: '/orders', query: { status: ORDER_STATUSES.Confirmed } }"
             @retry="readyToFulfil.refresh()"
           />
@@ -149,11 +150,11 @@ function getErrorMessage(error: Ref<unknown>): string | null {
           />
           <SectionPanel
             v-else
-            title="Request"
+            :title="$t('dashboard.clerk.request')"
           >
             <EmptyState
-              title="No request selected"
-              description="Pick a request on the left to listen, check the draft and reply."
+              :title="$t('dashboard.clerk.noRequestSelected')"
+              :description="$t('dashboard.clerk.noRequestSelectedHint')"
             />
           </SectionPanel>
         </div>

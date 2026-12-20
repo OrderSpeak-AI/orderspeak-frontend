@@ -10,6 +10,7 @@ import {
 import { PERMISSIONS } from '~/constants/roles'
 import { toApiError } from '~/utils/apiError'
 
+const { t } = useI18n()
 const route = useRoute()
 const toast = useToast()
 const { can } = usePermissions()
@@ -33,8 +34,8 @@ const {
 const currentOrder = computed(() => (order.value?.id === orderId.value ? order.value : null))
 const isNotFound = computed(() => error.value && toApiError(error.value).status === 404)
 
-const pageTitle = computed(() => (currentOrder.value ? `Order ${currentOrder.value.orderNumber}` : 'Order'))
-useHead({ title: () => `${pageTitle.value} · OrderSpeak AI` })
+const pageTitle = computed(() => (currentOrder.value ? t('orders.detailTitle', { number: currentOrder.value.orderNumber }) : t('orders.columns.order')))
+useHead({ title: () => `${pageTitle.value} · ${t('brand.name')}` })
 
 const statusMeta = computed(() => (currentOrder.value ? ORDER_STATUS_META[currentOrder.value.status] : null))
 const statusMarkerClass = computed(() => (statusMeta.value ? STATUS_TONE_CLASSES[statusMeta.value.tone].marker : ''))
@@ -51,9 +52,9 @@ async function handleFulfil() {
   const target = currentOrder.value
   if (!target) return
   const isConfirmed = await confirm({
-    title: `Mark ${target.orderNumber} as fulfilled?`,
-    description: `Use this once the goods have been delivered to ${target.customerName}.`,
-    confirmLabel: 'Mark fulfilled',
+    title: t('orders.fulfilConfirmTitle', { number: target.orderNumber }),
+    description: t('orders.fulfilConfirmDescription', { customer: target.customerName }),
+    confirmLabel: t('orders.markFulfilled'),
   })
   if (!isConfirmed) return
   try {
@@ -61,7 +62,7 @@ async function handleFulfil() {
     toast.add({ title: `${target.orderNumber} marked as fulfilled`, color: 'success', icon: 'i-lucide-circle-check' })
   }
   catch (actionError) {
-    toast.add({ title: 'Could not update the order', description: toApiError(actionError).message, color: 'error' })
+    toast.add({ title: t('orders.updateFailed'), description: toApiError(actionError).message, color: 'error' })
   }
 }
 
@@ -70,12 +71,10 @@ async function handleCancel() {
   if (!target) return
   const releasesStock = target.status === ORDER_STATUSES.Confirmed
   const isConfirmed = await confirm({
-    title: `Cancel ${target.orderNumber}?`,
-    description: releasesStock
-      ? 'Its reserved stock will be released back to inventory. This cannot be undone.'
-      : 'The retailer will no longer be able to confirm this order. This cannot be undone.',
-    confirmLabel: 'Cancel order',
-    cancelLabel: 'Keep order',
+    title: t('orders.cancelConfirmTitle', { number: target.orderNumber }),
+    description: releasesStock ? t('orders.cancelReleasesStock') : t('orders.cancelBeforeConfirm'),
+    confirmLabel: t('orders.cancelOrder'),
+    cancelLabel: t('orders.keepOrder'),
     isDestructive: true,
   })
   if (!isConfirmed) return
@@ -84,7 +83,7 @@ async function handleCancel() {
     toast.add({ title: `${target.orderNumber} cancelled`, icon: 'i-lucide-ban' })
   }
   catch (actionError) {
-    toast.add({ title: 'Could not cancel the order', description: toApiError(actionError).message, color: 'error' })
+    toast.add({ title: t('orders.cancelFailed'), description: toApiError(actionError).message, color: 'error' })
   }
 }
 
@@ -93,7 +92,7 @@ async function handleInvoiceDownload() {
     await downloadInvoice()
   }
   catch (downloadError) {
-    toast.add({ title: 'Invoice download failed', description: toApiError(downloadError).message, color: 'error' })
+    toast.add({ title: t('orders.invoiceFailed'), description: toApiError(downloadError).message, color: 'error' })
   }
 }
 </script>
@@ -102,15 +101,15 @@ async function handleInvoiceDownload() {
   <AppPage
     :title="pageTitle"
     back-to="/orders"
-    back-label="Back to orders"
+    :back-label="$t('orders.backToOrders')"
   >
     <SectionPanel
       v-if="isNotFound"
-      title="Order"
+      :title="$t('orders.columns.order')"
     >
       <EmptyState
-        title="Order not found"
-        description="It may have been removed, or the link is out of date."
+        :title="$t('orders.notFound')"
+        :description="$t('inbox.notFoundHint')"
       >
         <template #actions>
           <UButton
@@ -118,7 +117,7 @@ async function handleInvoiceDownload() {
             size="sm"
             color="neutral"
             variant="outline"
-            label="All orders"
+            :label="$t('orders.all')"
           />
         </template>
       </EmptyState>
@@ -126,7 +125,7 @@ async function handleInvoiceDownload() {
 
     <SectionPanel
       v-else-if="error && !currentOrder"
-      title="Order"
+      :title="$t('orders.columns.order')"
     >
       <ErrorState
         :message="error.message"
@@ -154,7 +153,7 @@ async function handleInvoiceDownload() {
       <!-- Summary and actions -->
       <section
         class="rounded-lg border border-default bg-default"
-        aria-label="Order summary"
+        :aria-label="$t('orders.summary')"
       >
         <div class="flex flex-col gap-4 p-4 md:flex-row md:items-start">
           <div class="min-w-0 flex-1">
@@ -165,7 +164,7 @@ async function handleInvoiceDownload() {
             <dl class="mt-4 grid grid-cols-2 gap-x-6 gap-y-3 sm:grid-cols-[minmax(0,1fr)_auto_auto_auto] sm:gap-x-10">
               <div class="min-w-0">
                 <dt class="eyebrow">
-                  Retailer
+                  {{ $t('orders.columns.retailer') }}
                 </dt>
                 <dd class="mt-0.5 truncate text-sm font-medium text-highlighted">
                   {{ currentOrder.customerName }}
@@ -173,7 +172,7 @@ async function handleInvoiceDownload() {
               </div>
               <div>
                 <dt class="eyebrow">
-                  Placed
+                  {{ $t('orders.columns.placed') }}
                 </dt>
                 <dd class="figure mt-0.5 text-sm whitespace-nowrap text-highlighted">
                   {{ formatDateTime(currentOrder.createdAt) }}
@@ -181,7 +180,7 @@ async function handleInvoiceDownload() {
               </div>
               <div>
                 <dt class="eyebrow">
-                  Items
+                  {{ $t('orders.columns.items') }}
                 </dt>
                 <dd class="figure mt-0.5 text-sm text-highlighted">
                   {{ currentOrder.items.length }}
@@ -189,7 +188,7 @@ async function handleInvoiceDownload() {
               </div>
               <div>
                 <dt class="eyebrow">
-                  Total (PKR)
+                  {{ $t('orders.columns.totalPkr') }}
                 </dt>
                 <dd
                   v-if="currentOrder.total !== null"
@@ -201,7 +200,7 @@ async function handleInvoiceDownload() {
                   v-else
                   class="mt-0.5 text-sm text-muted"
                 >
-                  Pending
+                  {{ $t('orders.pending') }}
                 </dd>
               </div>
             </dl>
@@ -213,7 +212,7 @@ async function handleInvoiceDownload() {
               color="neutral"
               variant="outline"
               icon="i-lucide-download"
-              label="Invoice PDF"
+              :label="$t('orders.invoicePdf')"
               :loading="isDownloadingInvoice"
               @click="handleInvoiceDownload"
             />
@@ -223,12 +222,12 @@ async function handleInvoiceDownload() {
               color="neutral"
               variant="outline"
               icon="i-lucide-messages-square"
-              label="Open conversation"
+              :label="$t('orders.openConversation')"
             />
             <UButton
               v-if="canFulfil"
               icon="i-lucide-truck"
-              label="Mark fulfilled"
+              :label="$t('orders.markFulfilled')"
               :loading="pendingAction === 'fulfil'"
               :disabled="isBusy"
               @click="handleFulfil"
@@ -237,7 +236,7 @@ async function handleInvoiceDownload() {
               v-if="canCancel"
               color="error"
               variant="ghost"
-              label="Cancel order"
+              :label="$t('orders.cancelOrder')"
               :loading="pendingAction === 'cancel'"
               :disabled="isBusy"
               @click="handleCancel"
@@ -253,7 +252,7 @@ async function handleInvoiceDownload() {
             name="i-lucide-info"
             class="mt-0.5 size-4 shrink-0"
           />
-          Only the retailer can confirm this order. Staff can help clarify details in the conversation.
+          {{ $t('orders.onlyRetailerConfirms') }}
         </p>
       </section>
 
@@ -261,7 +260,7 @@ async function handleInvoiceDownload() {
         <OrderItemsPanel :order="currentOrder" />
 
         <div class="space-y-4">
-          <SectionPanel title="Retailer">
+          <SectionPanel :title="$t('orders.columns.retailer')">
             <p class="text-sm font-medium text-highlighted">
               {{ currentOrder.customerName }}
             </p>
@@ -271,7 +270,7 @@ async function handleInvoiceDownload() {
             >
               <div class="flex gap-2">
                 <dt class="sr-only">
-                  Owner
+                  {{ $t('customers.owner') }}
                 </dt>
                 <UIcon
                   name="i-lucide-user"
@@ -282,7 +281,7 @@ async function handleInvoiceDownload() {
               </div>
               <div class="flex gap-2">
                 <dt class="sr-only">
-                  Phone
+                  {{ $t('customers.phone') }}
                 </dt>
                 <UIcon
                   name="i-lucide-phone"
@@ -298,7 +297,7 @@ async function handleInvoiceDownload() {
               </div>
               <div class="flex gap-2">
                 <dt class="sr-only">
-                  Location
+                  {{ $t('customers.location') }}
                 </dt>
                 <UIcon
                   name="i-lucide-map-pin"
@@ -315,11 +314,11 @@ async function handleInvoiceDownload() {
               color="neutral"
               variant="ghost"
               trailing-icon="i-lucide-arrow-right"
-              label="Retailer profile & history"
+              :label="$t('orders.retailerProfile')"
             />
           </SectionPanel>
 
-          <SectionPanel title="Timeline">
+          <SectionPanel :title="$t('orders.timeline')">
             <ol class="space-y-3 text-sm">
               <li class="flex gap-3">
                 <span
@@ -328,7 +327,7 @@ async function handleInvoiceDownload() {
                 />
                 <div>
                   <p class="text-highlighted">
-                    Order drafted from retailer message
+                    {{ $t('orders.draftedFromMessage') }}
                   </p>
                   <p class="figure text-xs text-muted">
                     {{ formatDateTime(currentOrder.createdAt) }}
@@ -345,7 +344,7 @@ async function handleInvoiceDownload() {
                 />
                 <div>
                   <p class="text-highlighted">
-                    Confirmed by retailer
+                    {{ $t('orders.confirmedByRetailer') }}
                   </p>
                   <p class="figure text-xs text-muted">
                     {{ formatDateTime(currentOrder.confirmedAt) }}
@@ -363,7 +362,7 @@ async function handleInvoiceDownload() {
                 />
                 <div>
                   <p class="text-highlighted">
-                    Last updated · {{ statusMeta?.label }}
+                    {{ $t('orders.lastUpdated', { status: statusMeta?.label }) }}
                   </p>
                   <p class="figure text-xs text-muted">
                     {{ formatDateTime(currentOrder.updatedAt) }}

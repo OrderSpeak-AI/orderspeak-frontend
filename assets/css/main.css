@@ -19,7 +19,8 @@
 
 @theme static {
   /* Typography */
-  --font-sans: 'IBM Plex Sans', ui-sans-serif, system-ui, sans-serif;
+  /* Latin and digits use Plex; Urdu script falls through to Noto Naskh Arabic. */
+  --font-sans: 'IBM Plex Sans', 'Noto Naskh Arabic', ui-sans-serif, system-ui, sans-serif;
   --font-mono: 'IBM Plex Mono', ui-monospace, 'SFMono-Regular', monospace;
 
   /* Layout */
@@ -154,6 +155,27 @@
     background: var(--color-petrol-100);
     color: var(--color-petrol-700);
   }
+
+  /* Urdu: Naskh needs a little more line height, and has no letter case or tracking. */
+  html[lang^='ur'] body {
+    line-height: 1.7;
+  }
+
+  /*
+   * Right-to-left: mirror directional icons (arrows, chevrons) so "forward" points left.
+   * Icons that are not directional (play, send, check…) are left alone.
+   */
+  [dir='rtl'] :is(
+    [class*='lucide-arrow-right'],
+    [class*='lucide-arrow-left'],
+    [class*='lucide-chevron-right'],
+    [class*='lucide-chevron-left'],
+    [class*='lucide-arrow-up-right'],
+    [class*='lucide-external-link'],
+    [class*='lucide-send']
+  ) {
+    transform: scaleX(-1);
+  }
 }
 
 @layer utilities {
@@ -171,5 +193,16 @@
     letter-spacing: 0.04em;
     text-transform: uppercase;
     color: var(--ui-text-muted);
+  }
+
+  html[lang^='ur'] .eyebrow {
+    font-size: 0.75rem;
+    letter-spacing: 0;
+  }
+
+  /* Latin-only runs inside Urdu pages (SKUs, order numbers, phone numbers) stay left-to-right. */
+  .ltr-text {
+    direction: ltr;
+    unicode-bidi: isolate;
   }
 }

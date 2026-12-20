@@ -8,7 +8,7 @@ const { items, isActive, getCount } = useNavigation()
       <NuxtLink
         to="/"
         class="flex shrink-0 items-center gap-2 rounded-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white/70"
-        aria-label="OrderSpeak AI, dashboard"
+        :aria-label="$t('nav.homeLink')"
       >
         <AppLogo class="size-6 text-white" />
         <span class="text-[15px] font-semibold tracking-tight">
@@ -17,7 +17,7 @@ const { items, isActive, getCount } = useNavigation()
       </NuxtLink>
 
       <nav
-        aria-label="Main navigation"
+        :aria-label="$t('nav.main')"
         class="hidden h-full lg:block"
       >
         <ul class="flex h-full items-stretch">
@@ -48,7 +48,8 @@ const { items, isActive, getCount } = useNavigation()
         </ul>
       </nav>
 
-      <div class="ms-auto flex items-center">
+      <div class="ms-auto flex items-center gap-2">
+        <LocaleSwitch tone="onDark" />
         <AppUserMenu placement="topbar" />
       </div>
     </div>

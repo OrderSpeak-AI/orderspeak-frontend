@@ -134,6 +134,17 @@ Still to do on the backend side:
 - **Webhook:** set the callback URL and verify token under WhatsApp → Configuration once FastAPI has a public endpoint, and subscribe to `messages`.
 - **Access:** ask the app owner to add you under App roles → Roles rather than sharing a login.
 
+## Languages (English and Urdu)
+
+The whole app is available in English and Urdu, via `@nuxtjs/i18n`. The language button in the top bar and on the sign-in page switches between them. The choice is kept in the `orderspeak_locale` cookie.
+
+- Strings live in `i18n/locales/en.json` and `i18n/locales/ur.json`. Every key must exist in both files.
+- Urdu switches the page to right-to-left (`dir="rtl"`) and uses Noto Naskh Arabic. Use logical classes (`ms-`, `ps-`, `text-start`, `start-0`) rather than left/right ones, so layouts mirror correctly.
+- Numbers stay in 0–9 digits in both languages. Dates, currency and relative times go through `utils/format.ts`, which follows the active language.
+- Plain TypeScript code such as constants and helpers translates with `translate()` and `translatePlural()` from `utils/i18n.ts`. Label constants use getters, so they update when the language changes.
+- Data from the backend (product names, retailer names, messages) is shown as-is. Where English data sits inside Urdu text, it uses `dir="auto"`, `dir="ltr"` or `isolate()` so it reads in the right order.
+- The Urdu uses everyday trade words (دکاندار، بل، ریٹ، ڈرافٹ) rather than literal translations.
+
 ## Design system
 
 Tokens live in `assets/css/main.css` (palettes, surfaces, type, layout) and `app.config.ts` (Nuxt UI component styling). Light theme only.

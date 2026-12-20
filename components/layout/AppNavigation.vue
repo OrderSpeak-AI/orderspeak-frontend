@@ -4,7 +4,7 @@ const { items, isActive, getCount } = useNavigation()
 </script>
 
 <template>
-  <nav aria-label="Main navigation">
+  <nav :aria-label="$t('nav.main')">
     <ul class="space-y-0.5">
       <li
         v-for="item in items"
@@ -20,7 +20,7 @@ const { items, isActive, getCount } = useNavigation()
         >
           <span
             v-if="isActive(item)"
-            class="absolute inset-y-2 left-0 w-0.5 rounded-full bg-white/80"
+            class="absolute inset-y-2 start-0 w-0.5 rounded-full bg-white/80"
             aria-hidden="true"
           />
           <UIcon

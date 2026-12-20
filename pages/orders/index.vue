@@ -2,6 +2,7 @@
 import { ORDER_STATUS_OPTIONS, type OrderStatus } from '~/constants/orderStatus'
 import type { OrderListParams } from '~/types/order'
 
+const { t } = useI18n()
 const PAGE_SIZE = 20
 const SEARCH_DEBOUNCE_MS = 300
 const SKELETON_ROW_COUNT = 8
@@ -34,7 +35,7 @@ const orders = computed(() => data.value?.items ?? [])
 const totalOrders = computed(() => data.value?.total ?? 0)
 const isLoading = computed(() => status.value === 'pending')
 const hasActiveFilters = computed(() => Boolean(statusFilter.value || searchFilter.value || customerFilter.value))
-const customerFilterName = computed(() => orders.value[0]?.customerName ?? 'Selected retailer')
+const customerFilterName = computed(() => orders.value[0]?.customerName ?? t('orders.selectedRetailer'))
 
 function updateQuery(changes: Record<string, string | undefined>) {
   // Any filter change returns to the first page.
@@ -55,7 +56,7 @@ watch(searchFilter, (value) => {
 })
 onBeforeUnmount(() => clearTimeout(searchTimer))
 
-const statusOptions = [{ label: 'All', value: undefined }, ...ORDER_STATUS_OPTIONS]
+const statusOptions = computed(() => [{ label: t('inbox.filter.all'), value: undefined }, ...ORDER_STATUS_OPTIONS])
 
 function selectStatus(value: OrderStatus | undefined) {
   updateQuery({ status: value })
@@ -76,19 +77,19 @@ const resultMeta = computed(() => {
   if (total === 0) return '0 orders'
   const firstIndex = (page - 1) * pageSize + 1
   const lastIndex = firstIndex + items.length - 1
-  return `${formatNumber(firstIndex)}–${formatNumber(lastIndex)} of ${formatNumber(total)}`
+  return translate('common.range', { start: formatNumber(firstIndex), end: formatNumber(lastIndex), total: formatNumber(total) })
 })
 </script>
 
 <template>
-  <AppPage title="Orders">
+  <AppPage :title="$t('nav.orders.label')">
     <template #actions>
       <UButton
         color="neutral"
         variant="outline"
         size="sm"
         icon="i-lucide-refresh-cw"
-        label="Refresh"
+        :label="$t('common.refresh')"
         class="hidden sm:inline-flex"
         :loading="isLoading"
         @click="refresh()"
@@ -99,18 +100,18 @@ const resultMeta = computed(() => {
       <UInput
         v-model="searchInput"
         icon="i-lucide-search"
-        placeholder="Search order number or retailer"
-        aria-label="Search orders"
+        :placeholder="$t('orders.searchPlaceholder')"
+        :aria-label="$t('orders.searchLabel')"
         class="w-full md:w-72"
       />
       <div
         role="group"
-        aria-label="Filter by status"
+        :aria-label="$t('orders.filterByStatus')"
         class="-mx-4 flex gap-1 overflow-x-auto px-4 [scrollbar-width:none] md:mx-0 md:px-0"
       >
         <button
           v-for="option in statusOptions"
-          :key="option.label"
+          :key="option.value ?? 'all'"
           type="button"
           class="flex h-8 shrink-0 items-center rounded-md border px-2.5 text-[13px] font-medium whitespace-nowrap transition-colors focus-visible:outline-2 focus-visible:outline-primary"
           :class="statusFilter === option.value
@@ -128,7 +129,7 @@ const resultMeta = computed(() => {
       v-if="customerFilter"
       class="mb-3 flex items-center gap-2 text-sm"
     >
-      <span class="text-muted">Retailer:</span>
+      <span class="text-muted">{{ $t('orders.retailerFilter') }}</span>
       <span class="inline-flex items-center gap-1 rounded-md border border-default bg-default py-0.5 ps-2 pe-1 text-highlighted">
         {{ customerFilterName }}
         <UButton
@@ -136,14 +137,14 @@ const resultMeta = computed(() => {
           size="xs"
           color="neutral"
           variant="ghost"
-          aria-label="Remove retailer filter"
+          :aria-label="$t('orders.removeRetailerFilter')"
           @click="updateQuery({ customer: undefined })"
         />
       </span>
     </div>
 
     <SectionPanel
-      title="All orders"
+      :title="$t('orders.all')"
       :meta="resultMeta"
       is-flush
     >
@@ -173,8 +174,8 @@ const resultMeta = computed(() => {
 
       <EmptyState
         v-else-if="orders.length === 0"
-        :title="hasActiveFilters ? 'No orders match these filters' : 'No orders yet'"
-        :description="hasActiveFilters ? 'Try another status or search term.' : 'Orders appear here once the assistant drafts them from retailer messages.'"
+        :title="hasActiveFilters ? $t('orders.noMatches') : $t('orders.noneYet')"
+        :description="hasActiveFilters ? $t('orders.noMatchesHint') : $t('orders.noneYetHint')"
       >
         <template
           v-if="hasActiveFilters"
@@ -184,7 +185,7 @@ const resultMeta = computed(() => {
             size="sm"
             color="neutral"
             variant="outline"
-            label="Clear filters"
+            :label="$t('common.clearFilters')"
             @click="clearFilters"
           />
         </template>

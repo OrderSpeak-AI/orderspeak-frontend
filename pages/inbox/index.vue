@@ -3,6 +3,7 @@ import { API_ROUTES } from '~/constants/apiRoutes'
 import { PERMISSIONS } from '~/constants/roles'
 import { toApiError } from '~/utils/apiError'
 
+const { t } = useI18n()
 const route = useRoute()
 const config = useRuntimeConfig()
 const toast = useToast()
@@ -70,7 +71,7 @@ async function sendReply(text: string) {
     await conversationsQuery.refresh()
   }
   catch (error) {
-    toast.add({ title: 'Reply not sent', description: toApiError(error).message, color: 'error', icon: 'i-lucide-circle-alert' })
+    toast.add({ title: t('inbox.replyNotSent'), description: toApiError(error).message, color: 'error', icon: 'i-lucide-circle-alert' })
     throw error
   }
 }
@@ -80,10 +81,10 @@ async function simulateIncomingMessage() {
   try {
     await api.post(API_ROUTES.mockSimulateIncoming)
     await conversationsQuery.refresh()
-    toast.add({ title: 'Voice note received', description: 'Watch it move through transcription and extraction.', icon: 'i-lucide-mic' })
+    toast.add({ title: t('inbox.simulatedTitle'), description: t('inbox.simulatedHint'), icon: 'i-lucide-mic' })
   }
   catch (error) {
-    toast.add({ title: 'Simulation unavailable', description: toApiError(error).message, color: 'warning' })
+    toast.add({ title: t('inbox.simulationUnavailable'), description: toApiError(error).message, color: 'warning' })
   }
   finally {
     isSimulating.value = false
@@ -100,7 +101,7 @@ const conversationsErrorMessage = computed(() => conversationsQuery.error.value?
 
 <template>
   <AppPage
-    title="Inbox"
+    :title="$t('nav.inbox.label')"
     is-full-height
   >
     <template #actions>
@@ -113,7 +114,7 @@ const conversationsErrorMessage = computed(() => conversationsQuery.error.value?
           name="i-lucide-wifi-off"
           class="size-3.5"
         />
-        Live updates paused, retrying…
+        {{ $t('inbox.syncPaused') }}
       </span>
       <UButton
         v-if="api.isMockMode"
@@ -121,7 +122,7 @@ const conversationsErrorMessage = computed(() => conversationsQuery.error.value?
         variant="outline"
         size="sm"
         icon="i-lucide-mic"
-        label="Simulate voice note"
+        :label="$t('inbox.simulate')"
         :loading="isSimulating"
         @click="simulateIncomingMessage"
       />
@@ -130,9 +131,9 @@ const conversationsErrorMessage = computed(() => conversationsQuery.error.value?
     <div class="mb-4 flex min-h-0 flex-1 overflow-hidden rounded-lg border border-default bg-default lg:mb-6">
       <!-- Conversations -->
       <aside
-        class="min-h-0 w-full shrink-0 border-default lg:flex lg:w-80 lg:border-r xl:w-[22rem]"
+        class="min-h-0 w-full shrink-0 border-default lg:flex lg:w-80 lg:border-e xl:w-[22rem]"
         :class="selectedId ? 'hidden' : 'flex'"
-        aria-label="Conversations"
+        :aria-label="$t('inbox.conversations')"
       >
         <ConversationList
           :conversations="conversations"
@@ -147,21 +148,21 @@ const conversationsErrorMessage = computed(() => conversationsQuery.error.value?
       <section
         class="min-h-0 min-w-0 flex-1 flex-col lg:flex"
         :class="selectedId ? 'flex' : 'hidden'"
-        aria-label="Conversation"
+        :aria-label="$t('inbox.conversation')"
       >
         <EmptyState
           v-if="!selectedId"
           class="m-auto"
           icon="i-lucide-messages-square"
-          title="Select a conversation"
-          description="Review voice notes, transcripts and order drafts, and reply when the assistant needs more detail."
+          :title="$t('inbox.selectConversation')"
+          :description="$t('inbox.selectConversationHint')"
         />
 
         <EmptyState
           v-else-if="isUnknownConversation"
           class="m-auto"
-          title="Conversation not found"
-          description="It may have been removed, or the link is out of date."
+          :title="$t('inbox.notFound')"
+          :description="$t('inbox.notFoundHint')"
         >
           <template #actions>
             <UButton
@@ -169,7 +170,7 @@ const conversationsErrorMessage = computed(() => conversationsQuery.error.value?
               size="sm"
               color="neutral"
               variant="outline"
-              label="Back to inbox"
+              :label="$t('inbox.backToInbox')"
             />
           </template>
         </EmptyState>
@@ -183,11 +184,11 @@ const conversationsErrorMessage = computed(() => conversationsQuery.error.value?
               color="neutral"
               variant="ghost"
               size="sm"
-              aria-label="Back to conversations"
+              :aria-label="$t('inbox.backToConversations')"
             />
             <div class="min-w-0 flex-1">
               <h2 class="truncate text-sm font-semibold text-highlighted">
-                {{ selectedConversation?.customerName ?? 'Loading…' }}
+                {{ selectedConversation?.customerName ?? $t('common.loading') }}
               </h2>
               <p
                 v-if="selectedConversation?.activeOrder"
@@ -207,7 +208,7 @@ const conversationsErrorMessage = computed(() => conversationsQuery.error.value?
               color="neutral"
               variant="outline"
               icon="i-lucide-clipboard-list"
-              label="Draft"
+              :label="$t('draft.short')"
               @click="openDraftSheet"
             />
           </header>
@@ -249,12 +250,12 @@ const conversationsErrorMessage = computed(() => conversationsQuery.error.value?
       <!-- Order draft (wide screens) -->
       <aside
         v-if="selectedId && !isUnknownConversation"
-        class="hidden min-h-0 w-[22rem] shrink-0 flex-col border-l border-default xl:flex"
-        aria-label="Order draft"
+        class="hidden min-h-0 w-[22rem] shrink-0 flex-col border-s border-default xl:flex"
+        :aria-label="$t('draft.title')"
       >
         <div class="flex h-14 shrink-0 items-center border-b border-default px-4">
           <h2 class="text-sm font-semibold text-highlighted">
-            Order draft
+            {{ $t('draft.title') }}
           </h2>
         </div>
         <OrderDraftPanel
@@ -268,7 +269,7 @@ const conversationsErrorMessage = computed(() => conversationsQuery.error.value?
     <USlideover
       v-model:open="isDraftSheetOpen"
       side="right"
-      title="Order draft"
+      :title="$t('draft.title')"
       :ui="{ body: 'p-0 sm:p-0 flex flex-col', content: 'max-w-md' }"
     >
       <template #body>

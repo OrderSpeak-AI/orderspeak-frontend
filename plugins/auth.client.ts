@@ -6,10 +6,16 @@ import type { AuthService, SignOutReason } from '~/types/auth'
 import type { SessionUser } from '~/types/user'
 import { toApiError } from '~/utils/apiError'
 
-const SIGN_OUT_NOTICES: Record<SignOutReason, string | null> = {
+/** Translation keys; translated when the notice is set. */
+const SIGN_OUT_NOTICE_KEYS: Record<SignOutReason, string | null> = {
   manual: null,
-  expired: 'Your session expired. Please sign in again.',
-  no_access: 'This account does not have access to the distributor dashboard.',
+  expired: 'auth.notice.expired',
+  no_access: 'auth.notice.noAccess',
+}
+
+function getSignOutNotice(reason: SignOutReason): string | null {
+  const key = SIGN_OUT_NOTICE_KEYS[reason]
+  return key ? translate(key) : null
 }
 
 const DEMO_USER_STORAGE_KEY = 'orderspeak:demo-user-id'
@@ -61,13 +67,13 @@ function createDemoAuth(sessionStore: SessionStore): AuthService {
     ready: Promise.resolve(),
     async signIn(email) {
       const user = MOCK_USERS.find(candidate => candidate.email.toLowerCase() === email.trim().toLowerCase())
-      if (!user) throw new Error('Use one of the demo accounts listed below.')
+      if (!user) throw new Error(translate('auth.useDemoAccount'))
       sessionStore.setAuthNotice(null)
       sessionStore.setSession(user, null)
     },
     async signOut(reason = 'manual') {
       sessionStore.clearSession()
-      sessionStore.setAuthNotice(SIGN_OUT_NOTICES[reason])
+      sessionStore.setAuthNotice(getSignOutNotice(reason))
       await goToLogin()
     },
   }
@@ -81,9 +87,9 @@ interface SupabaseAuthOptions {
 }
 
 function toSignInMessage(error: { status?: number, message: string }): string {
-  if (error.status === 400) return 'Email or password is incorrect.'
-  if (error.status === 429) return 'Too many attempts. Wait a minute and try again.'
-  if (!error.status) return 'Could not reach the sign-in service. Check your connection.'
+  if (error.status === 400) return translate('auth.wrongCredentials')
+  if (error.status === 429) return translate('auth.tooManyAttempts')
+  if (!error.status) return translate('auth.serviceUnreachable')
   return error.message
 }
 
@@ -92,7 +98,7 @@ function createSupabaseAuth({ url, anonKey, sessionStore, fetchProfile }: Supaba
     sessionStore.setAuthNotice('Sign-in is not configured. Set NUXT_PUBLIC_SUPABASE_URL and NUXT_PUBLIC_SUPABASE_ANON_KEY.')
     return {
       ready: Promise.resolve(),
-      signIn: () => Promise.reject(new Error('Sign-in is not configured for this environment.')),
+      signIn: () => Promise.reject(new Error(translate('auth.notConfigured'))),
       signOut: async () => {},
     }
   }
@@ -116,7 +122,7 @@ function createSupabaseAuth({ url, anonKey, sessionStore, fetchProfile }: Supaba
     profileUserId = null
     profileRequest = null
     sessionStore.clearSession()
-    sessionStore.setAuthNotice(SIGN_OUT_NOTICES[reason])
+    sessionStore.setAuthNotice(getSignOutNotice(reason))
     const supabase = await getClient()
     // Local scope: ends this browser's session even if the network call fails.
     await supabase.auth.signOut({ scope: 'local' }).catch(() => undefined)
@@ -139,7 +145,7 @@ function createSupabaseAuth({ url, anonKey, sessionStore, fetchProfile }: Supaba
         const reason: SignOutReason = apiError.isUnauthorized ? 'expired' : 'no_access'
         if (apiError.isUnauthorized || apiError.isForbidden || apiError.status === 404) {
           await signOut(reason)
-          throw new Error(SIGN_OUT_NOTICES[reason] ?? apiError.message)
+          throw new Error(getSignOutNotice(reason) ?? apiError.message)
         }
         // Backend unreachable: keep the Supabase session so a retry can succeed.
         profileUserId = null

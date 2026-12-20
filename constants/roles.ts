@@ -15,9 +15,9 @@ export type Permission = typeof PERMISSIONS[keyof typeof PERMISSIONS]
 
 export type UserRole = typeof ROLES[keyof typeof ROLES]
 
-export const ROLE_LABELS: Record<UserRole, string> = {
-  [ROLES.OrderClerk]: 'Order clerk',
-  [ROLES.InventoryManager]: 'Inventory manager',
+export const ROLE_LABELS: Readonly<Record<UserRole, string>> = {
+  get [ROLES.OrderClerk]() { return translate('roles.order_clerk') },
+  get [ROLES.InventoryManager]() { return translate('roles.inventory_manager') },
 }
 
 /**

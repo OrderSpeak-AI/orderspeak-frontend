@@ -8,6 +8,7 @@ import { toApiError } from '~/utils/apiError'
  * absolute count (after a physical count), not a delta, so the backend stays the authority
  * on stock. The "change" line is a display hint only and is never sent.
  */
+const { t } = useI18n()
 const props = defineProps<{
   product: Product
 }>()
@@ -37,7 +38,7 @@ const hasChange = computed(() => isValidCount.value && countedUnits.value !== pr
 const changeLabel = computed(() => {
   if (!hasChange.value || countedUnits.value === undefined) return null
   const difference = countedUnits.value - props.product.stockUnits
-  return `${difference > 0 ? '+' : '−'}${formatNumber(Math.abs(difference))} units from the current count`
+  return t('stock.changeHint', { change: `${difference > 0 ? '+' : '−'}${formatNumber(Math.abs(difference))}` })
 })
 
 async function review() {
@@ -45,9 +46,9 @@ async function review() {
   const { product } = props
   const units = countedUnits.value
   const isConfirmed = await confirm({
-    title: `Set ${product.name} ${product.packSize} to ${formatNumber(units)} units?`,
-    description: `This replaces the current count of ${formatNumber(product.stockUnits)} units. Enter everything on hand, not just the new delivery.`,
-    confirmLabel: 'Update stock',
+    title: t('stock.confirmTitle', { name: `${product.name} ${product.packSize}`, units: formatNumber(units) }),
+    description: t('stock.confirmDescription', { current: formatNumber(product.stockUnits) }),
+    confirmLabel: t('stock.update'),
   })
   if (!isConfirmed) return
 
@@ -56,7 +57,7 @@ async function review() {
   try {
     const payload: ProductUpdatePayload = { stockUnits: units }
     const updated = await api.patch<Product>(API_ROUTES.product(product.id), { ...payload })
-    toast.add({ title: `${updated.name} ${updated.packSize}: ${formatNumber(updated.stockUnits)} units`, color: 'success', icon: 'i-lucide-circle-check' })
+    toast.add({ title: t('stock.savedToast', { name: `${updated.name} ${updated.packSize}`, units: formatNumber(updated.stockUnits) }), color: 'success', icon: 'i-lucide-circle-check' })
     emit('saved', updated)
   }
   catch (error) {
@@ -75,16 +76,16 @@ async function review() {
         {{ product.name }}
       </p>
       <p class="text-sm text-muted">
-        {{ product.packSize }} · <span class="font-mono">{{ product.sku }}</span>
+        <span dir="ltr">{{ product.packSize }}</span> · <span class="font-mono">{{ product.sku }}</span>
       </p>
     </div>
 
     <dl class="flex items-baseline justify-between border-y border-default py-3 text-sm">
       <dt class="text-muted">
-        Currently available
+        {{ $t('stock.currentlyAvailable') }}
       </dt>
       <dd class="figure font-semibold text-highlighted">
-        {{ formatNumber(product.stockUnits) }} units
+        {{ translatePlural('units.unit', product.stockUnits) }}
       </dd>
     </dl>
 
@@ -97,10 +98,10 @@ async function review() {
     />
 
     <UFormField
-      label="Units on hand after count"
+      :label="$t('stock.countLabel')"
       name="countedUnits"
       :hint="changeLabel ?? undefined"
-      :error="countedUnits !== undefined && !isValidCount ? 'Enter a whole number, 0 or more.' : undefined"
+      :error="countedUnits !== undefined && !isValidCount ? $t('stock.countInvalid') : undefined"
     >
       <UInputNumber
         v-model="countedUnits"
@@ -115,7 +116,7 @@ async function review() {
       <UButton
         block
         size="lg"
-        label="Review stock update"
+        :label="$t('stock.review')"
         :loading="isSaving"
         :disabled="!hasChange"
         @click="review"
@@ -124,17 +125,23 @@ async function review() {
         block
         color="neutral"
         variant="ghost"
-        label="Cancel"
+        :label="$t('common.cancel')"
         @click="emit('close')"
       />
     </div>
 
     <p class="text-xs text-muted">
-      Prices are edited in the
-      <NuxtLink
-        :to="{ path: '/products', query: { search: product.sku } }"
-        class="font-medium text-highlighted underline"
-      >catalogue</NuxtLink>.
+      <i18n-t
+        keypath="stock.pricesNote"
+        scope="global"
+      >
+        <template #catalogue>
+          <NuxtLink
+            :to="{ path: '/products', query: { search: product.sku } }"
+            class="font-medium text-highlighted underline"
+          >{{ $t('stock.catalogue') }}</NuxtLink>
+        </template>
+      </i18n-t>
     </p>
   </div>
 </template>

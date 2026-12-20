@@ -15,7 +15,7 @@ defineProps<{
     <div
       v-for="cell in cells"
       :key="cell.label"
-      class="group relative min-w-0 border-default px-4 py-3.5 transition-colors [&:nth-child(n+3)]:border-t lg:[&:nth-child(n+3)]:border-t-0 [&:not(:first-child)]:lg:border-l [&:nth-child(even)]:border-l"
+      class="group relative min-w-0 border-default px-4 py-3.5 transition-colors [&:nth-child(n+3)]:border-t lg:[&:nth-child(n+3)]:border-t-0 [&:not(:first-child)]:lg:border-s [&:nth-child(even)]:border-s"
       :class="cell.to && 'hover:bg-ink-50'"
     >
       <p class="flex items-center gap-1.5 text-xs font-medium text-muted">

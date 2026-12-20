@@ -11,7 +11,7 @@ withDefaults(defineProps<{
 }>(), {
   isFullHeight: false,
   backTo: undefined,
-  backLabel: 'Back',
+  backLabel: undefined,
   subtitle: undefined,
 })
 
@@ -36,7 +36,7 @@ const { isMockMode } = useApi()
           variant="ghost"
           size="sm"
           class="-ms-2 -me-1"
-          :aria-label="backLabel"
+          :aria-label="backLabel ?? $t('common.back')"
         />
         <div class="min-w-0 flex-1">
           <h1 class="truncate text-lg font-semibold tracking-tight text-highlighted">
@@ -52,9 +52,9 @@ const { isMockMode } = useApi()
         <span
           v-if="isMockMode"
           class="hidden items-center gap-1.5 rounded-sm bg-ink-100 px-1.5 py-0.5 text-xs text-ink-600 sm:inline-flex"
-          title="Sample records. The FastAPI backend is not connected."
+          :title="$t('common.demoDataHint')"
         >
-          Demo data
+          {{ $t('common.demoData') }}
         </span>
         <div
           v-if="$slots.actions"

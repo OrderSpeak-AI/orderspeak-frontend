@@ -42,7 +42,7 @@ const meta = computed(() => (props.total === null ? undefined : formatNumber(pro
         color="neutral"
         variant="ghost"
         trailing-icon="i-lucide-arrow-right"
-        label="View all"
+        :label="$t('common.viewAll')"
       />
     </template>
 
@@ -84,16 +84,16 @@ const meta = computed(() => (props.total === null ? undefined : formatNumber(pro
         class="hidden border-b border-default bg-muted px-4 py-2 text-xs font-medium text-muted"
         :class="ROW_GRID"
       >
-        <span role="columnheader">Order</span>
-        <span role="columnheader">Retailer</span>
+        <span role="columnheader">{{ $t('orders.columns.order') }}</span>
+        <span role="columnheader">{{ $t('orders.columns.retailer') }}</span>
         <span
           role="columnheader"
-          class="text-right"
-        >Total (PKR)</span>
+          class="text-end"
+        >{{ $t('orders.columns.totalPkr') }}</span>
         <span
           role="columnheader"
           class="sr-only"
-        >Action</span>
+        >{{ $t('orders.columns.action') }}</span>
       </div>
       <div
         v-for="order in orders"
@@ -112,11 +112,11 @@ const meta = computed(() => (props.total === null ? undefined : formatNumber(pro
         >{{ order.customerName }}</span>
         <span
           role="cell"
-          class="figure hidden text-right text-sm font-medium text-highlighted sm:block"
+          class="figure hidden text-end text-sm font-medium text-highlighted sm:block"
         >{{ order.total === null ? '—' : formatNumber(order.total) }}</span>
         <span
           role="cell"
-          class="shrink-0 text-right"
+          class="shrink-0 text-end"
         >
           <UButton
             :to="`/orders/${order.id}`"
@@ -124,8 +124,8 @@ const meta = computed(() => (props.total === null ? undefined : formatNumber(pro
             color="neutral"
             variant="outline"
             trailing-icon="i-lucide-arrow-right"
-            label="Review"
-            :aria-label="`Review ${order.orderNumber} for ${order.customerName}`"
+            :label="$t('common.review')"
+            :aria-label="$t('orders.reviewFor', { number: order.orderNumber, customer: order.customerName })"
           />
         </span>
       </div>

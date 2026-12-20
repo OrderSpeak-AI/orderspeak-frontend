@@ -6,15 +6,16 @@ defineProps<{
   customers: Customer[]
 }>()
 
-const RIGHT_ALIGNED = { class: { th: 'text-right', td: 'text-right' } }
+const { t } = useI18n()
+const RIGHT_ALIGNED = { class: { th: 'text-end', td: 'text-end' } }
 
-const columns: TableColumn<Customer>[] = [
-  { accessorKey: 'shopName', header: 'Retailer' },
-  { accessorKey: 'phone', header: 'Phone' },
-  { accessorKey: 'city', header: 'Location' },
-  { accessorKey: 'totalOrders', header: 'Orders', meta: RIGHT_ALIGNED },
-  { accessorKey: 'lastOrderAt', header: 'Last order', meta: RIGHT_ALIGNED },
-]
+const columns = computed<TableColumn<Customer>[]>(() => [
+  { accessorKey: 'shopName', header: t('orders.columns.retailer') },
+  { accessorKey: 'phone', header: t('customers.phone') },
+  { accessorKey: 'city', header: t('customers.location') },
+  { accessorKey: 'totalOrders', header: t('nav.orders.label'), meta: RIGHT_ALIGNED },
+  { accessorKey: 'lastOrderAt', header: t('customers.lastOrder'), meta: RIGHT_ALIGNED },
+])
 </script>
 
 <template>
@@ -42,7 +43,10 @@ const columns: TableColumn<Customer>[] = [
       </div>
     </template>
     <template #phone-cell="{ row }">
-      <span class="figure whitespace-nowrap text-default">{{ row.original.phone }}</span>
+      <span
+        class="figure whitespace-nowrap text-default"
+        dir="ltr"
+      >{{ row.original.phone }}</span>
     </template>
     <template #city-cell="{ row }">
       <span class="text-default">{{ row.original.area }}</span>
@@ -61,7 +65,7 @@ const columns: TableColumn<Customer>[] = [
       <span
         v-else
         class="text-muted"
-      >No orders yet</span>
+      >{{ $t('orders.noneYet') }}</span>
     </template>
   </UTable>
 
@@ -82,9 +86,9 @@ const columns: TableColumn<Customer>[] = [
           <span class="block truncate text-sm font-medium text-highlighted">{{ customer.shopName }}</span>
           <span class="block truncate text-xs text-muted">{{ customer.ownerName }} · {{ customer.area }}, {{ customer.city }}</span>
         </span>
-        <span class="shrink-0 text-right">
-          <span class="figure block text-sm font-medium text-highlighted">{{ customer.totalOrders }} <span class="font-normal text-muted">orders</span></span>
-          <span class="figure block text-xs text-muted">{{ customer.lastOrderAt ? formatShortRelativeTime(customer.lastOrderAt) : 'No orders yet' }}</span>
+        <span class="shrink-0 text-end">
+          <span class="figure block text-sm font-medium text-highlighted">{{ translatePlural('units.order', customer.totalOrders) }}</span>
+          <span class="figure block text-xs text-muted">{{ customer.lastOrderAt ? formatShortRelativeTime(customer.lastOrderAt) : $t('orders.noneYet') }}</span>
         </span>
       </NuxtLink>
     </li>

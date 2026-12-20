@@ -15,13 +15,19 @@ const isTopbar = computed(() => props.placement === 'topbar')
 const sessionStore = useSessionStore()
 const { isMockMode } = useApi()
 const { $auth } = useNuxtApp()
+const { t, locale, setLocale } = useI18n()
 
 const roleLabel = computed(() => (sessionStore.user ? ROLE_LABELS[sessionStore.user.role] : ''))
 
 const menuItems = computed<DropdownMenuItem[][]>(() => {
   const accountItems: DropdownMenuItem[] = [
     { label: sessionStore.user?.email ?? '', type: 'label' },
-    { label: 'Sign out', icon: 'i-lucide-log-out', onSelect: () => void $auth.signOut() },
+    {
+      label: t('language.menuItem'),
+      icon: 'i-lucide-languages',
+      onSelect: () => void setLocale(locale.value === 'ur' ? 'en' : 'ur'),
+    },
+    { label: t('account.signOut'), icon: 'i-lucide-log-out', onSelect: () => void $auth.signOut() },
   ]
   if (!isMockMode) return [accountItems]
   const switchItems: DropdownMenuItem[] = MOCK_USERS.map(mockUser => ({
@@ -31,7 +37,7 @@ const menuItems = computed<DropdownMenuItem[][]>(() => {
     checked: sessionStore.user?.id === mockUser.id,
     onSelect: () => sessionStore.setSession(mockUser, null),
   }))
-  return [[{ label: 'Demo role', type: 'label' }, ...switchItems], accountItems]
+  return [[{ label: t('account.demoRole'), type: 'label' }, ...switchItems], accountItems]
 })
 </script>
 
@@ -44,8 +50,8 @@ const menuItems = computed<DropdownMenuItem[][]>(() => {
   >
     <button
       type="button"
-      :aria-label="`Account menu, ${sessionStore.user.fullName}, ${roleLabel}`"
-      class="flex items-center gap-2.5 rounded-md px-2 py-1.5 text-left transition-colors hover:bg-white/6 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-white/70"
+      :aria-label="$t('account.menu', { name: sessionStore.user.fullName, role: roleLabel })"
+      class="flex items-center gap-2.5 rounded-md px-2 py-1.5 text-start transition-colors hover:bg-white/6 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-white/70"
       :class="isTopbar ? '-me-2' : 'w-full'"
     >
       <span

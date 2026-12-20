@@ -1,0 +1,464 @@
+{
+  "account": {
+    "demoRole": "ڈیمو رول",
+    "language": "زبان",
+    "menu": "اکاؤنٹ مینیو، {name}، {role}",
+    "signOut": "سائن آؤٹ"
+  },
+  "auth": {
+    "continueAs": "بطور {role} جاری رکھیں، {name}",
+    "demoNoPassword": "ڈیمو اکاؤنٹ کے لیے پاس ورڈ نہیں چاہیے۔",
+    "email": "ای میل ایڈریس",
+    "enterEmail": "اپنا ای میل لکھیں۔",
+    "enterPassword": "اپنا پاس ورڈ لکھیں۔",
+    "forgot": "پاس ورڈ بھول گئے؟ ایڈمن سے ری سیٹ کروا لیں۔",
+    "hidePassword": "پاس ورڈ چھپائیں",
+    "intro": "آرڈر اور اسٹاک دیکھنے کے لیے سائن ان کریں۔",
+    "notConfigured": "یہاں سائن ان ابھی سیٹ نہیں کیا گیا۔",
+    "notice": {
+      "expired": "آپ کا سیشن ختم ہو گیا، دوبارہ سائن ان کریں۔",
+      "noAccess": "اس اکاؤنٹ سے ڈسٹری بیوٹر ڈیش بورڈ نہیں کھل سکتا۔"
+    },
+    "orDemo": "یا ڈیمو اکاؤنٹ آزمائیں",
+    "pageTitle": "سائن ان · OrderSpeak AI",
+    "password": "پاس ورڈ",
+    "portal": "ڈسٹری بیوٹر پورٹل",
+    "serviceUnreachable": "سائن ان نہیں ہو پا رہا۔ انٹرنیٹ چیک کریں۔",
+    "showPassword": "پاس ورڈ دکھائیں",
+    "signIn": "سائن ان کریں",
+    "signInFailed": "سائن ان نہیں ہوا۔ دوبارہ کوشش کریں۔",
+    "tooManyAttempts": "بہت بار کوشش ہو گئی۔ ایک منٹ رک کر دوبارہ کوشش کریں۔",
+    "useDemoAccount": "نیچے دیا گیا کوئی بھی ڈیمو اکاؤنٹ استعمال کریں۔",
+    "welcome": "خوش آمدید",
+    "wrongCredentials": "ای میل یا پاس ورڈ غلط ہے۔"
+  },
+  "brand": {
+    "name": "OrderSpeak AI",
+    "sample": {
+      "customer": "مدینہ کریانہ",
+      "item1": "نار چکن نوڈلز × 1 کارٹن",
+      "item2": "صوفی کوکنگ آئل 1 لیٹر × 6",
+      "quote": "”پچھلے ہفتے والا آرڈر بھیج دیں، بس آئل ڈبل کر دیں۔“",
+      "summary": "آرڈر کا خلاصہ"
+    },
+    "subtitle": "دکاندار اردو، رومن اردو یا انگلش، جیسے چاہیں آرڈر بھیجیں۔ ریٹ اور مال پہلے ہی چیک ہو جاتا ہے، آرڈر کی تصدیق دکاندار خود کرتا ہے۔",
+    "taglineIn": "ایک وائس نوٹ،",
+    "taglineOut": "اور آپ کا آرڈر تیار۔"
+  },
+  "common": {
+    "back": "واپس",
+    "cancel": "منسوخ کریں",
+    "clearFilters": "فلٹر ہٹائیں",
+    "close": "بند کریں",
+    "confirm": "تصدیق کریں",
+    "couldNotLoad": "ڈیٹا نہیں آ سکا",
+    "demoData": "ڈیمو ڈیٹا",
+    "demoDataHint": "یہ نمونے کا ڈیٹا ہے، اصل سسٹم ابھی جڑا نہیں۔",
+    "loading": "لوڈ ہو رہا ہے…",
+    "more": "{n} مزید",
+    "nextPage": "اگلا صفحہ",
+    "notPricedYet": "ابھی ریٹ نہیں لگا",
+    "open": "{n} باقی",
+    "pkr": "PKR",
+    "previousPage": "پچھلا صفحہ",
+    "range": "{total} میں سے ⁦{start}–{end}⁩",
+    "refresh": "ریفریش",
+    "review": "جائزہ لیں",
+    "save": "محفوظ کریں",
+    "select": "چنیں",
+    "total": "کل",
+    "tryAgain": "دوبارہ کوشش کریں",
+    "viewAll": "سب دیکھیں"
+  },
+  "customers": {
+    "all": "تمام دکاندار",
+    "back": "دکانداروں کی لسٹ پر واپس",
+    "clearSearch": "تلاش صاف کریں",
+    "details": "دکاندار کی تفصیلات",
+    "filterInOrders": "آرڈرز میں فلٹر کریں",
+    "lastOrder": "آخری آرڈر",
+    "location": "علاقہ",
+    "noMatch": "ایسا کوئی دکاندار نہیں ملا",
+    "noMatchHint": "کوئی اور نام، فون نمبر یا علاقہ آزمائیں۔",
+    "noOrdersHint": "اس دکاندار کے آرڈر یہاں نظر آئیں گے۔",
+    "noneYet": "ابھی کوئی دکاندار نہیں",
+    "noneYetHint": "دکانداروں کی لسٹ یہاں آئے گی۔",
+    "noneYetShort": "ابھی کوئی نہیں",
+    "notFound": "دکاندار نہیں ملا",
+    "orderHistory": "پرانے آرڈر",
+    "owner": "مالک",
+    "phone": "فون",
+    "retailers": "دکاندار",
+    "searchLabel": "دکاندار تلاش کریں",
+    "searchPlaceholder": "دکان، مالک، فون یا علاقہ تلاش کریں"
+  },
+  "dashboard": {
+    "clerk": {
+      "awaitingRetailer": "دکاندار کا انتظار",
+      "figures": "آرڈر ڈیسک کا خلاصہ",
+      "needsClarification": "وضاحت چاہیے",
+      "noRequestSelected": "کوئی آرڈر نہیں چنا",
+      "noRequestSelectedHint": "وائس نوٹ سننے، ڈرافٹ دیکھنے اور جواب دینے کے لیے لسٹ سے آرڈر چنیں۔",
+      "nothingToFulfil": "ڈیلیوری کے لیے کوئی آرڈر نہیں",
+      "nothingToFulfilHint": "دکاندار کے کنفرم کرنے اور مال ریزرو ہونے کے بعد آرڈر یہاں آئیں گے۔",
+      "openInbox": "ان باکس کھولیں",
+      "readyToFulfil": "ڈیلیوری کے لیے تیار",
+      "request": "آرڈر",
+      "title": "آرڈر ڈیسک",
+      "unreadMessages": "ان پڑھے میسج"
+    },
+    "manager": {
+      "catalogueProducts": "کیٹلاگ کی پروڈکٹس",
+      "confirmedValue": "کنفرم آرڈرز کی رقم",
+      "figures": "اسٹاک کا خلاصہ",
+      "importCsv": "CSV امپورٹ کریں",
+      "lowStockProducts": "کم اسٹاک والی پروڈکٹس",
+      "openCatalogue": "کیٹلاگ کھولیں",
+      "ordersToFulfil": "ڈیلیوری والے آرڈر",
+      "overview": "خلاصہ",
+      "title": "اسٹاک کا حال"
+    },
+    "requests": {
+      "empty": "کوئی نیا آرڈر نہیں",
+      "emptyHint": "دکانداروں کے نئے میسج اور آرڈر یہاں آئیں گے۔",
+      "from": "{name} کا آرڈر",
+      "openInInbox": "{name} کو ان باکس میں کھولیں",
+      "title": "نئے آرڈر"
+    }
+  },
+  "draft": {
+    "askRetailer": "دکاندار سے پوچھیں:",
+    "itemsCount": "آئٹمز · {n}",
+    "noActive": "ابھی کوئی آرڈر ڈرافٹ نہیں",
+    "noActiveHint": "اسسٹنٹ جیسے ہی اس چیٹ میں آرڈر پڑھے گا، ڈرافٹ یہاں آ جائے گا۔",
+    "noneYet": "ابھی ڈرافٹ نہیں بنا۔ اسسٹنٹ آرڈر پڑھ لے تو یہاں آ جائے گا۔",
+    "openQuestions": "باقی سوال",
+    "pendingClarification": "جواب کا انتظار",
+    "qtyUnknown": "مقدار؟",
+    "said": "کہا:",
+    "short": "ڈرافٹ",
+    "sizeUnknown": "سائز؟",
+    "title": "آرڈر کا ڈرافٹ",
+    "toResolve": "{n} باقی",
+    "unmatched": "آئٹم نہیں ملا"
+  },
+  "errors": {
+    "conflict": "یہ ریکارڈ کسی اور نے بدل دیا ہے۔ ریفریش کر کے دوبارہ کوشش کریں۔",
+    "forbidden": "آپ یہ کام نہیں کر سکتے۔",
+    "invalid": "کچھ معلومات ٹھیک نہیں۔ چیک کر کے دوبارہ بھیجیں۔",
+    "network": "سرور سے رابطہ نہیں ہو سکا۔ انٹرنیٹ کنکشن چیک کر کے دوبارہ کوشش کریں۔",
+    "notFound": "یہ ریکارڈ نہیں ملا۔",
+    "server": "سرور میں کوئی مسئلہ ہے۔ تھوڑی دیر بعد دوبارہ کوشش کریں۔",
+    "unauthorized": "آپ کا سیشن ختم ہو گیا، دوبارہ سائن ان کریں۔"
+  },
+  "form": {
+    "notNegative": "صفر سے کم نہیں ہو سکتا",
+    "required": "یہ بھرنا ضروری ہے",
+    "wholeUnits": "پورے یونٹ لکھیں"
+  },
+  "import": {
+    "added": "نئے",
+    "another": "دوسری فائل امپورٹ کریں",
+    "browse": "یا فائل چننے کے لیے کلک کریں · زیادہ سے زیادہ 2 MB",
+    "chooseCsv": "‎.csv فائل منتخب کریں۔",
+    "description": "نئی پروڈکٹس ڈالنے یا ریٹ اور اسٹاک اپ ڈیٹ کرنے کے لیے CSV فائل اپ لوڈ کریں۔ ہر لائن SKU سے ملائی جاتی ہے۔",
+    "done": "ٹھیک ہے",
+    "drop": "CSV فائل یہاں ڈالیں",
+    "failed": "امپورٹ نہیں ہو سکا",
+    "fixRows": "فائل میں یہ لائنیں ٹھیک کر کے دوبارہ امپورٹ کریں۔ باقی لائنیں محفوظ ہو چکی ہیں۔",
+    "import": "امپورٹ",
+    "imported": "{n} پروڈکٹ امپورٹ ہو گئی | {n} پروڈکٹس امپورٹ ہو گئیں",
+    "pricesNote": "ریٹ PKR میں۔ اسٹاک یعنی گودام میں موجود کل یونٹ۔",
+    "problem": "غلطی",
+    "requiredColumns": "لازمی کالم",
+    "row": "لائن",
+    "showingFirst": "{total} میں سے پہلی {shown} غلطیاں دکھائی جا رہی ہیں۔",
+    "skipped": "رہ گئے",
+    "template": "نمونہ",
+    "title": "کیٹلاگ امپورٹ کریں",
+    "tooLarge": "فائل {mb} MB سے بڑی ہے۔",
+    "updated": "اپ ڈیٹ"
+  },
+  "inbox": {
+    "asked": "پوچھا: {question}",
+    "backToConversations": "چیٹس پر واپس",
+    "backToInbox": "ان باکس پر واپس",
+    "conversation": "چیٹ",
+    "conversations": "چیٹس",
+    "draftGuidance": {
+      "cancelled": "یہ آرڈر منسوخ کر دیا گیا۔",
+      "confirmed": "دکاندار نے کنفرم کر دیا، مال ریزرو ہے۔",
+      "draft": "اسسٹنٹ ابھی یہ میسج پڑھ رہا ہے۔",
+      "fulfilled": "دکاندار کو ڈیلیور ہو گیا۔",
+      "needs_clarification": "دکاندار کے جواب کا انتظار ہے۔",
+      "ready": "خلاصہ دکاندار کو بھیج دیا ہے۔ آرڈر کی تصدیق صرف دکاندار ہی کر سکتا ہے۔"
+    },
+    "filter": {
+      "all": "سب",
+      "needs_clarification": "وضاحت",
+      "ready": "انتظار",
+      "unread": "ان پڑھے"
+    },
+    "filterLabel": "چیٹ فلٹر کریں",
+    "itemIssue": {
+      "ambiguous": "واضح نہیں",
+      "insufficient_stock": "اسٹاک کم ہے",
+      "not_found": "کیٹلاگ میں نہیں"
+    },
+    "messagesLabel": "چیٹ کے میسج",
+    "newMessages": "نئے میسج",
+    "noConversations": "ابھی کوئی چیٹ نہیں",
+    "noConversationsHint": "دکانداروں کے میسج آتے ہی یہاں نظر آئیں گے۔",
+    "noMatches": "ایسی کوئی چیٹ نہیں ملی",
+    "noMatchesHint": "کوئی اور فلٹر یا تلاش آزمائیں۔",
+    "noReplyPermission": "آپ جواب نہیں بھیج سکتے",
+    "notFound": "چیٹ نہیں ملی",
+    "notFoundHint": "ہو سکتا ہے یہ ہٹا دی گئی ہو، یا لنک پرانا ہو۔",
+    "processing": {
+      "extracting": "آرڈر سمجھا جا رہا ہے…",
+      "failed": "یہ میسج پڑھا نہیں جا سکا",
+      "received": "میسج آ گیا، باری کا انتظار…",
+      "transcribing": "وائس نوٹ لکھا جا رہا ہے…"
+    },
+    "replyHint": "بھیجنے کے لیے Enter، نئی لائن کے لیے Shift + Enter۔ آرڈر کی تصدیق صرف دکاندار ہی کر سکتا ہے۔",
+    "replyLabel": "دکاندار کو جواب",
+    "replyNotSent": "جواب نہیں گیا",
+    "replyPlaceholder": "دکاندار کو جواب لکھیں…",
+    "replySentTo": "{name} کو جواب بھیج دیا",
+    "searchLabel": "چیٹ تلاش کریں",
+    "searchPlaceholder": "دکاندار یا آرڈر تلاش کریں",
+    "selectConversation": "کوئی چیٹ چنیں",
+    "selectConversationHint": "وائس نوٹ، ان کا متن اور آرڈر ڈرافٹ دیکھیں۔ اسسٹنٹ کو مزید تفصیل چاہیے ہو تو جواب دیں۔",
+    "send": "بھیجیں",
+    "sender": {
+      "assistant": "اسسٹنٹ",
+      "retailer": "دکاندار",
+      "staff": "اسٹاف"
+    },
+    "simulate": "ٹیسٹ وائس نوٹ بھیجیں",
+    "simulatedHint": "دیکھیں یہ کیسے لکھا جاتا ہے اور آرڈر بنتا ہے۔",
+    "simulatedTitle": "وائس نوٹ آ گیا",
+    "simulationUnavailable": "ٹیسٹ ابھی نہیں چل سکتا",
+    "suggested": "جواب کا مشورہ:",
+    "syncPaused": "لائیو اپ ڈیٹ رکی ہوئی ہے، دوبارہ کوشش ہو رہی ہے…",
+    "transcript": "وائس نوٹ کا متن",
+    "unreadWord": "ان پڑھے",
+    "voiceNote": "وائس نوٹ"
+  },
+  "language": {
+    "menuItem": "View in English",
+    "switchLabel": "انگریزی میں دیکھیں",
+    "switchTo": "English"
+  },
+  "nav": {
+    "customers": {
+      "label": "دکاندار",
+      "short": "دکاندار"
+    },
+    "dashboard": {
+      "label": "ڈیش بورڈ",
+      "short": "ہوم"
+    },
+    "drawer": "نیویگیشن",
+    "homeLink": "OrderSpeak AI، ڈیش بورڈ",
+    "inbox": {
+      "label": "ان باکس",
+      "short": "ان باکس"
+    },
+    "main": "مرکزی نیویگیشن",
+    "open": "نیویگیشن کھولیں",
+    "orders": {
+      "label": "آرڈرز",
+      "short": "آرڈرز"
+    },
+    "products": {
+      "label": "پروڈکٹس اور اسٹاک",
+      "short": "پروڈکٹس"
+    },
+    "unread": "، {n} ان پڑھے"
+  },
+  "orderStatus": {
+    "cancelled": {
+      "description": "منسوخ، ریزرو مال واپس اسٹاک میں",
+      "label": "منسوخ"
+    },
+    "confirmed": {
+      "description": "دکاندار نے کنفرم کر دیا، مال ریزرو ہو گیا",
+      "label": "کنفرم"
+    },
+    "draft": {
+      "description": "AI آرڈر کا ڈرافٹ بنا رہا ہے",
+      "label": "ڈرافٹ"
+    },
+    "fulfilled": {
+      "description": "دکاندار کو ڈیلیور ہو گیا",
+      "label": "ڈیلیور ہو گیا"
+    },
+    "needs_clarification": {
+      "description": "کچھ باتیں ابھی واضح نہیں",
+      "label": "وضاحت چاہیے"
+    },
+    "ready": {
+      "description": "آرڈر چیک کر کے دکاندار کو منظوری کے لیے بھیج دیا",
+      "label": "دکاندار کا انتظار"
+    }
+  },
+  "orders": {
+    "all": "تمام آرڈرز",
+    "backToOrders": "آرڈرز پر واپس",
+    "cancelBeforeConfirm": "پھر دکاندار یہ آرڈر کنفرم نہیں کر سکے گا۔ یہ واپس نہیں ہو سکے گا۔",
+    "cancelConfirmTitle": "{number} منسوخ کریں؟",
+    "cancelFailed": "آرڈر منسوخ نہیں ہو سکا",
+    "cancelOrder": "آرڈر منسوخ کریں",
+    "cancelReleasesStock": "اس کا ریزرو مال واپس اسٹاک میں چلا جائے گا۔ یہ واپس نہیں ہو سکے گا۔",
+    "columns": {
+      "action": "ایکشن",
+      "amount": "رقم",
+      "items": "آئٹمز",
+      "order": "آرڈر",
+      "placed": "تاریخ",
+      "price": "ریٹ",
+      "quantity": "مقدار",
+      "retailer": "دکاندار",
+      "status": "اسٹیٹس",
+      "totalPkr": "کل (PKR)"
+    },
+    "confirmedByRetailer": "دکاندار نے کنفرم کیا",
+    "detailTitle": "آرڈر {number}",
+    "downloadInvoiceFor": "{number} کا بل ڈاؤن لوڈ کریں",
+    "draftedFromMessage": "دکاندار کے میسج سے آرڈر بنا",
+    "filterByStatus": "اسٹیٹس سے فلٹر",
+    "fulfilConfirmDescription": "یہ تب کریں جب مال {customer} تک پہنچ جائے۔",
+    "fulfilConfirmTitle": "کیا {number} ڈیلیور ہو گیا؟",
+    "invoice": "بل",
+    "invoiceFailed": "بل ڈاؤن لوڈ نہیں ہو سکا",
+    "invoicePdf": "بل PDF",
+    "items": "آئٹمز",
+    "keepOrder": "آرڈر رہنے دیں",
+    "lastUpdated": "آخری اپ ڈیٹ · {status}",
+    "lines": "{n} لائن | {n} لائنیں",
+    "markFulfilled": "ڈیلیور ہو گیا",
+    "noItems": "ابھی کوئی آئٹم نہیں",
+    "noItemsHint": "اسسٹنٹ جب دکاندار کا آرڈر کیٹلاگ سے ملا لے گا تو آئٹم یہاں آ جائیں گے۔",
+    "noMatches": "ان فلٹرز سے کوئی آرڈر نہیں ملا",
+    "noMatchesHint": "کوئی اور اسٹیٹس یا تلاش آزمائیں۔",
+    "noneYet": "ابھی کوئی آرڈر نہیں",
+    "noneYetHint": "اسسٹنٹ جب دکانداروں کے میسج سے آرڈر بنائے گا تو وہ یہاں آئیں گے۔",
+    "notFound": "آرڈر نہیں ملا",
+    "onlyRetailerConfirms": "اس آرڈر کی تصدیق صرف دکاندار ہی کر سکتا ہے۔ اسٹاف چیٹ میں تفصیل سمجھانے میں مدد کر سکتا ہے۔",
+    "openConversation": "چیٹ کھولیں",
+    "pending": "باقی",
+    "perCarton": "/ کارٹن",
+    "perUnit": "/ یونٹ",
+    "removeRetailerFilter": "دکاندار فلٹر ہٹائیں",
+    "retailerFilter": "دکاندار:",
+    "retailerProfile": "دکاندار کی پروفائل اور پرانے آرڈر",
+    "reviewFor": "{customer} کا آرڈر {number} دیکھیں",
+    "searchLabel": "آرڈرز تلاش کریں",
+    "searchPlaceholder": "آرڈر نمبر یا دکاندار تلاش کریں",
+    "selectedRetailer": "منتخب دکاندار",
+    "subtotal": "سب ٹوٹل",
+    "summary": "آرڈر کا خلاصہ",
+    "timeline": "ٹائم لائن",
+    "updateFailed": "آرڈر اپ ڈیٹ نہیں ہو سکا"
+  },
+  "products": {
+    "catalogue": "کیٹلاگ",
+    "columns": {
+      "actions": "ایکشن",
+      "available": "دستیاب",
+      "category": "کیٹیگری",
+      "pack": "پیک",
+      "product": "پروڈکٹ",
+      "retailUnit": "ریٹیل / یونٹ",
+      "stockStatus": "اسٹاک کی صورتحال",
+      "stockUnits": "اسٹاک (یونٹ)",
+      "wholesaleCarton": "ہول سیل / کارٹن",
+      "wholesaleUnit": "ہول سیل / یونٹ"
+    },
+    "edit": "پروڈکٹ ایڈٹ کریں",
+    "editNamed": "{name} ایڈٹ کریں",
+    "editShort": "ایڈٹ",
+    "filterByStock": "اسٹاک کے مطابق فلٹر",
+    "healthy": "اسٹاک ٹھیک ہے",
+    "healthyHint": "کوئی پروڈکٹ کم اسٹاک کی حد سے نیچے نہیں۔",
+    "noMatch": "ایسی کوئی پروڈکٹ نہیں ملی",
+    "noMatchHint": "کوئی اور تلاش یا فلٹر آزمائیں۔",
+    "noneFound": "کوئی پروڈکٹ نہیں ملی",
+    "noneYet": "ابھی کوئی پروڈکٹ نہیں",
+    "noneYetHint": "شروع کرنے کے لیے CSV فائل سے اپنا کیٹلاگ امپورٹ کریں۔",
+    "notSaved": "تبدیلیاں محفوظ نہیں ہوئیں",
+    "pricesPkr": "ریٹ (PKR)",
+    "recheckNote": "اگر اس تبدیلی کا اثر کسی بھیجے گئے آرڈر پر پڑے تو کنفرم کرتے وقت سسٹم دوبارہ چیک کرے گا اور دکاندار سے دوبارہ منظوری لے گا۔",
+    "retailUnit": "ریٹیل ریٹ فی یونٹ",
+    "saveChanges": "تبدیلیاں محفوظ کریں",
+    "searchAll": "نام، برانڈ، SKU یا کیٹیگری تلاش کریں",
+    "searchLabel": "نام یا SKU سے پروڈکٹس تلاش کریں",
+    "searchPlaceholder": "نام یا SKU تلاش کریں",
+    "searchShort": "پروڈکٹس تلاش کریں",
+    "stock": "اسٹاک",
+    "stockHelp": "{preview} · گن کر کل تعداد لکھیں، صرف فرق نہیں",
+    "tryDifferentSearch": "کوئی اور نام یا SKU آزمائیں۔",
+    "unitsOnHand": "موجود یونٹ",
+    "unitsPerCarton": "فی کارٹن {n} یونٹ",
+    "viewOnly": "صرف دیکھ سکتے ہیں",
+    "wholesale": "ہول سیل",
+    "wholesaleCarton": "ہول سیل ریٹ فی کارٹن",
+    "wholesaleUnit": "ہول سیل ریٹ فی یونٹ"
+  },
+  "roles": {
+    "inventory_manager": "انوینٹری مینیجر",
+    "order_clerk": "آرڈر کلرک"
+  },
+  "stock": {
+    "allProducts": "تمام پروڈکٹس",
+    "catalogue": "کیٹلاگ",
+    "changeHint": "موجودہ گنتی سے {change} یونٹ",
+    "close": "اسٹاک اپ ڈیٹ بند کریں",
+    "confirmDescription": "یہ موجودہ {current} یونٹ کی جگہ لے لے گا۔ صرف نیا مال نہیں، گودام میں موجود پورا اسٹاک لکھیں۔",
+    "confirmTitle": "{name} کا اسٹاک {units} یونٹ کر دیں؟",
+    "countInvalid": "0 یا اس سے زیادہ پوری تعداد لکھیں۔",
+    "countLabel": "گنتی کے بعد کل یونٹ",
+    "currentlyAvailable": "ابھی موجود",
+    "filter": "اسٹاک فلٹر",
+    "levels": "اسٹاک",
+    "lowShort": "کم",
+    "noLowStock": "کم اسٹاک والی کوئی پروڈکٹ نہیں",
+    "pricesNote": "ریٹ {catalogue} میں بدلے جاتے ہیں۔",
+    "review": "اسٹاک اپ ڈیٹ چیک کریں",
+    "rowLabel": "{name}، {units}، {status}۔ اسٹاک اپ ڈیٹ کریں",
+    "savedToast": "{name}: {units} یونٹ",
+    "selectProduct": "پروڈکٹ چنیں",
+    "selectProductHint": "گنتی کے بعد اسٹاک اپ ڈیٹ کرنے کے لیے لسٹ سے پروڈکٹ چنیں۔",
+    "status": {
+      "in": "اسٹاک میں",
+      "low": "کم اسٹاک",
+      "out": "اسٹاک ختم"
+    },
+    "update": "اسٹاک اپ ڈیٹ کریں"
+  },
+  "time": {
+    "daysAgo": "{n} دن پہلے",
+    "hoursAgo": "{n} گھنٹے پہلے",
+    "justNow": "ابھی",
+    "minutesAgo": "{n} منٹ پہلے",
+    "today": "آج",
+    "yesterday": "کل"
+  },
+  "units": {
+    "carton": "{n} کارٹن | {n} کارٹن",
+    "ctnShort": "{n} کارٹن",
+    "item": "{n} آئٹم | {n} آئٹمز",
+    "order": "{n} آرڈر | {n} آرڈرز",
+    "pcsShort": "{n} عدد",
+    "unit": "{n} یونٹ | {n} یونٹ",
+    "unitsWord": "یونٹ"
+  },
+  "voice": {
+    "pause": "وائس نوٹ روکیں",
+    "play": "وائس نوٹ چلائیں",
+    "progress": "آواز کی پیش رفت",
+    "recordingUnavailable": "ریکارڈنگ دستیاب نہیں",
+    "unavailable": "وائس نوٹ دستیاب نہیں"
+  }
+}

@@ -9,6 +9,7 @@ import { toApiError } from '~/utils/apiError'
  * draft with anything that needs a decision, and a reply box. Staff can clarify here
  * but never confirm; the retailer approves the order. Full history stays in the Inbox.
  */
+const { t } = useI18n()
 const props = defineProps<{
   conversation: Conversation
 }>()
@@ -41,20 +42,20 @@ const inboxLink = computed(() => ({ path: '/inbox', query: { conversation: props
 const questions = computed(() => draft.value?.clarificationQuestions ?? [])
 
 function getQuantityLabel(item: OrderDraftItem): string {
-  if (item.quantity === null) return 'Qty?'
-  const isPlural = item.quantity !== 1
-  const unit = item.unit === 'carton' ? (isPlural ? 'cartons' : 'carton') : item.unit === 'unit' ? (isPlural ? 'units' : 'unit') : ''
-  return `${formatNumber(item.quantity)} ${unit}`.trim()
+  if (item.quantity === null) return t('draft.qtyUnknown')
+  if (item.unit === 'carton') return translatePlural('units.carton', item.quantity)
+  if (item.unit === 'unit') return translatePlural('units.unit', item.quantity)
+  return formatNumber(item.quantity)
 }
 
 async function handleSendReply(text: string) {
   try {
     await sendReply(text)
-    toast.add({ title: `Reply sent to ${props.conversation.customerName}`, color: 'success', icon: 'i-lucide-send' })
+    toast.add({ title: t('inbox.replySentTo', { name: props.conversation.customerName }), color: 'success', icon: 'i-lucide-send' })
     emit('replied')
   }
   catch (error) {
-    toast.add({ title: 'Reply not sent', description: toApiError(error).message, color: 'error' })
+    toast.add({ title: t('inbox.replyNotSent'), description: toApiError(error).message, color: 'error' })
     throw error
   }
 }
@@ -63,7 +64,7 @@ async function handleSendReply(text: string) {
 <template>
   <section
     class="flex min-w-0 flex-col rounded-lg border border-default bg-default"
-    :aria-label="`Request from ${conversation.customerName}`"
+    :aria-label="$t('dashboard.requests.from', { name: conversation.customerName })"
   >
     <header class="flex items-start gap-3 border-b border-default px-4 py-3">
       <div class="min-w-0 flex-1">
@@ -83,7 +84,7 @@ async function handleSendReply(text: string) {
         color="neutral"
         variant="ghost"
         size="sm"
-        :aria-label="`Open ${conversation.customerName} in the Inbox`"
+        :aria-label="$t('dashboard.requests.openInInbox', { name: conversation.customerName })"
       />
     </header>
 
@@ -129,7 +130,7 @@ async function handleSendReply(text: string) {
           v-else-if="isProcessing"
           class="text-sm text-muted italic"
         >
-          Transcribing the voice note…
+          {{ $t('inbox.processing.transcribing') }}
         </p>
       </div>
 
@@ -137,7 +138,7 @@ async function handleSendReply(text: string) {
       <div class="px-4 py-3">
         <div class="flex items-center gap-2">
           <h3 class="text-sm font-semibold text-highlighted">
-            Order draft
+            {{ $t('draft.title') }}
           </h3>
           <StatusBadge
             v-if="draft"
@@ -149,7 +150,7 @@ async function handleSendReply(text: string) {
           v-if="!draft"
           class="mt-2 text-sm text-muted"
         >
-          No draft yet. It appears once the assistant reads the request.
+          {{ $t('draft.noneYet') }}
         </p>
 
         <template v-else>
@@ -195,15 +196,15 @@ async function handleSendReply(text: string) {
               class="mt-0.5 size-4 shrink-0"
               aria-hidden="true"
             />
-            <span><span class="font-semibold">Ask the retailer:</span> {{ question }}</span>
+            <span><span class="font-semibold">{{ $t('draft.askRetailer') }}</span> <bdi>{{ question }}</bdi></span>
           </div>
 
           <p
             v-if="draft.total !== null"
             class="mt-2 flex justify-between border-t border-default pt-2 text-sm font-semibold text-highlighted"
           >
-            <span>Total</span>
-            <span class="figure">PKR {{ formatNumber(draft.total) }}</span>
+            <span>{{ $t('common.total') }}</span>
+            <span class="figure">{{ formatCurrency(draft.total) }}</span>
           </p>
         </template>
       </div>

@@ -6,8 +6,8 @@ withDefaults(defineProps<{
   cancelLabel?: string
   isDestructive?: boolean
 }>(), {
-  confirmLabel: 'Confirm',
-  cancelLabel: 'Cancel',
+  confirmLabel: undefined,
+  cancelLabel: undefined,
   isDestructive: false,
 })
 
@@ -29,12 +29,12 @@ const emit = defineEmits<{
         <UButton
           color="neutral"
           variant="ghost"
-          :label="cancelLabel"
+          :label="cancelLabel ?? $t('common.cancel')"
           @click="emit('close', false)"
         />
         <UButton
           :color="isDestructive ? 'error' : 'primary'"
-          :label="confirmLabel"
+          :label="confirmLabel ?? $t('common.confirm')"
           @click="emit('close', true)"
         />
       </div>

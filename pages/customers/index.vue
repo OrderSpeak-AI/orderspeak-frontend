@@ -59,24 +59,24 @@ const resultMeta = computed(() => {
   const { page, pageSize, total, items } = data.value
   if (total === 0) return '0 retailers'
   const firstIndex = (page - 1) * pageSize + 1
-  return `${formatNumber(firstIndex)}–${formatNumber(firstIndex + items.length - 1)} of ${formatNumber(total)}`
+  return translate('common.range', { start: formatNumber(firstIndex), end: formatNumber(firstIndex + items.length - 1), total: formatNumber(total) })
 })
 </script>
 
 <template>
-  <AppPage title="Customers">
+  <AppPage :title="$t('nav.customers.label')">
     <div class="mb-3">
       <UInput
         v-model="searchInput"
         icon="i-lucide-search"
-        placeholder="Search shop, owner, phone or area"
-        aria-label="Search retailers"
+        :placeholder="$t('customers.searchPlaceholder')"
+        :aria-label="$t('customers.searchLabel')"
         class="w-full sm:w-80"
       />
     </div>
 
     <SectionPanel
-      title="Retailers"
+      :title="$t('customers.retailers')"
       :meta="resultMeta"
       is-flush
     >
@@ -108,8 +108,8 @@ const resultMeta = computed(() => {
 
       <EmptyState
         v-else-if="customers.length === 0"
-        :title="searchFilter ? 'No retailers match' : 'No retailers yet'"
-        :description="searchFilter ? 'Try a different name, phone number or area.' : 'Retailer records from the backend will be listed here.'"
+        :title="searchFilter ? $t('customers.noMatch') : $t('customers.noneYet')"
+        :description="searchFilter ? $t('customers.noMatchHint') : $t('customers.noneYetHint')"
       >
         <template
           v-if="searchFilter"
@@ -119,7 +119,7 @@ const resultMeta = computed(() => {
             size="sm"
             color="neutral"
             variant="outline"
-            label="Clear search"
+            :label="$t('customers.clearSearch')"
             @click="clearSearch"
           />
         </template>

@@ -4,6 +4,7 @@ import { PRODUCT_IMPORT_COLUMNS, PRODUCT_IMPORT_EXAMPLE_ROW, PRODUCT_IMPORT_MAX_
 import type { ProductImportResult } from '~/types/product'
 import { toApiError } from '~/utils/apiError'
 
+const { t } = useI18n()
 const emit = defineEmits<{
   imported: [result: ProductImportResult]
 }>()
@@ -29,8 +30,8 @@ watch(isOpen, (open) => {
 const fileError = computed(() => {
   const file = selectedFile.value
   if (!file) return null
-  if (!file.name.toLowerCase().endsWith('.csv')) return 'Choose a .csv file.'
-  if (file.size > PRODUCT_IMPORT_MAX_BYTES) return `File is larger than ${PRODUCT_IMPORT_MAX_BYTES / 1024 / 1024} MB.`
+  if (!file.name.toLowerCase().endsWith('.csv')) return t('import.chooseCsv')
+  if (file.size > PRODUCT_IMPORT_MAX_BYTES) return t('import.tooLarge', { mb: PRODUCT_IMPORT_MAX_BYTES / 1024 / 1024 })
   return null
 })
 
@@ -79,8 +80,8 @@ function close() {
 <template>
   <UModal
     v-model:open="isOpen"
-    title="Import catalogue"
-    description="Upload a CSV to add products or update prices and stock. Rows are matched by SKU."
+    :title="$t('import.title')"
+    :description="$t('import.description')"
     :ui="{ content: 'max-w-xl' }"
   >
     <template #body>
@@ -92,7 +93,7 @@ function close() {
         <dl class="grid grid-cols-3 divide-x divide-default rounded-md border border-default">
           <div class="px-3 py-2.5">
             <dt class="eyebrow">
-              Added
+              {{ $t('import.added') }}
             </dt>
             <dd class="figure mt-0.5 text-xl font-semibold text-highlighted">
               {{ result.createdCount }}
@@ -100,7 +101,7 @@ function close() {
           </div>
           <div class="px-3 py-2.5">
             <dt class="eyebrow">
-              Updated
+              {{ $t('import.updated') }}
             </dt>
             <dd class="figure mt-0.5 text-xl font-semibold text-highlighted">
               {{ result.updatedCount }}
@@ -108,7 +109,7 @@ function close() {
           </div>
           <div class="px-3 py-2.5">
             <dt class="eyebrow">
-              Skipped
+              {{ $t('import.skipped') }}
             </dt>
             <dd
               class="figure mt-0.5 text-xl font-semibold"
@@ -124,12 +125,12 @@ function close() {
           color="success"
           variant="subtle"
           icon="i-lucide-circle-check"
-          :title="`${appliedCount} ${appliedCount === 1 ? 'product' : 'products'} imported`"
+          :title="translatePlural('import.imported', appliedCount)"
         />
 
         <div v-else>
           <p class="mb-2 text-sm text-default">
-            Fix these rows in your file and import it again. Rows without errors were already saved.
+            {{ $t('import.fixRows') }}
           </p>
           <div class="max-h-64 overflow-y-auto rounded-md border border-default">
             <table class="w-full text-sm">
@@ -137,21 +138,21 @@ function close() {
                 <tr>
                   <th
                     scope="col"
-                    class="h-8 px-3 text-left font-medium"
+                    class="h-8 px-3 text-start font-medium"
                   >
-                    Row
+                    {{ $t('import.row') }}
                   </th>
                   <th
                     scope="col"
-                    class="h-8 px-3 text-left font-medium"
+                    class="h-8 px-3 text-start font-medium"
                   >
                     SKU
                   </th>
                   <th
                     scope="col"
-                    class="h-8 px-3 text-left font-medium"
+                    class="h-8 px-3 text-start font-medium"
                   >
-                    Problem
+                    {{ $t('import.problem') }}
                   </th>
                 </tr>
               </thead>
@@ -177,7 +178,7 @@ function close() {
             v-if="result.errors.length > MAX_VISIBLE_ERRORS"
             class="mt-1.5 text-xs text-muted"
           >
-            Showing the first {{ MAX_VISIBLE_ERRORS }} of {{ result.errors.length }} problems.
+            {{ $t('import.showingFirst', { shown: MAX_VISIBLE_ERRORS, total: result.errors.length }) }}
           </p>
         </div>
       </div>
@@ -192,15 +193,15 @@ function close() {
           color="error"
           variant="subtle"
           icon="i-lucide-circle-alert"
-          title="Import failed"
+          :title="$t('import.failed')"
           :description="uploadError"
         />
 
         <UFileUpload
           v-model="selectedFile"
           accept=".csv,text/csv"
-          label="Drop a CSV file here"
-          description="or click to browse · up to 2 MB"
+          :label="$t('import.drop')"
+          :description="$t('import.browse')"
           icon="i-lucide-file-spreadsheet"
           layout="list"
           class="w-full"
@@ -217,14 +218,14 @@ function close() {
         <div class="rounded-md bg-[#fafaf7] px-3 py-2.5">
           <div class="flex items-center justify-between gap-3">
             <p class="eyebrow">
-              Required columns
+              {{ $t('import.requiredColumns') }}
             </p>
             <UButton
               size="xs"
               color="neutral"
               variant="link"
               icon="i-lucide-download"
-              label="Template"
+              :label="$t('import.template')"
               class="-me-2"
               @click="downloadTemplate"
             />
@@ -233,7 +234,7 @@ function close() {
             {{ PRODUCT_IMPORT_COLUMNS.join(', ') }}
           </p>
           <p class="mt-1.5 text-xs text-muted">
-            Prices in PKR. Stock is the total number of units on hand.
+            {{ $t('import.pricesNote') }}
           </p>
         </div>
       </div>
@@ -245,11 +246,11 @@ function close() {
           <UButton
             color="neutral"
             variant="ghost"
-            label="Import another file"
+            :label="$t('import.another')"
             @click="importAnother"
           />
           <UButton
-            label="Done"
+            :label="$t('import.done')"
             @click="close"
           />
         </template>
@@ -257,12 +258,12 @@ function close() {
           <UButton
             color="neutral"
             variant="ghost"
-            label="Cancel"
+            :label="$t('common.cancel')"
             @click="close"
           />
           <UButton
             icon="i-lucide-upload"
-            label="Import"
+            :label="$t('import.import')"
             :loading="isUploading"
             :disabled="!canUpload"
             @click="upload"

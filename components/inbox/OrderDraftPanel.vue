@@ -42,8 +42,8 @@ function getIssueTextClass(item: OrderDraftItem): string {
 
     <EmptyState
       v-else-if="!draft"
-      title="No active order draft"
-      description="A draft appears here once the assistant reads an order request in this conversation."
+      :title="$t('draft.noActive')"
+      :description="$t('draft.noActiveHint')"
     />
 
     <template v-else>
@@ -62,8 +62,8 @@ function getIssueTextClass(item: OrderDraftItem): string {
 
       <div class="min-h-0 flex-1 overflow-y-auto">
         <p class="eyebrow px-4 pt-3 pb-1">
-          Items · {{ draft.items.length }}<template v-if="issueCount > 0">
-            · {{ issueCount }} to resolve
+          {{ $t('draft.itemsCount', { n: draft.items.length }) }}<template v-if="issueCount > 0">
+            · {{ $t('draft.toResolve', { n: issueCount }) }}
           </template>
         </p>
         <ul class="divide-y divide-(--ui-border-muted)">
@@ -74,14 +74,14 @@ function getIssueTextClass(item: OrderDraftItem): string {
           >
             <span
               v-if="DRAFT_ITEM_ISSUES[item.matchStatus]"
-              class="absolute inset-y-0 left-0 w-0.5"
+              class="absolute inset-y-0 start-0 w-0.5"
               :class="DRAFT_ITEM_ISSUES[item.matchStatus]!.tone === 'attention' ? 'bg-ochre-500' : 'bg-brick-500'"
               aria-hidden="true"
             />
             <div class="flex items-start justify-between gap-3">
               <div class="min-w-0">
                 <p class="text-sm font-medium text-highlighted">
-                  {{ item.productName ?? 'Unmatched item' }}
+                  {{ item.productName ?? $t('draft.unmatched') }}
                   <span
                     v-if="item.packSize"
                     class="font-normal text-muted"
@@ -89,7 +89,7 @@ function getIssueTextClass(item: OrderDraftItem): string {
                   <span
                     v-else
                     class="font-normal text-ochre-800"
-                  >size?</span>
+                  >{{ $t('draft.sizeUnknown') }}</span>
                 </p>
                 <p class="figure mt-0.5 text-xs text-muted">
                   <span
@@ -105,13 +105,16 @@ function getIssueTextClass(item: OrderDraftItem): string {
                 <span
                   v-else
                   class="text-dimmed"
-                  aria-label="Not priced yet"
+                  :aria-label="$t('common.notPricedYet')"
                 >—</span>
               </p>
             </div>
 
             <p class="mt-1.5 text-xs text-muted">
-              Said: <q class="text-default">{{ item.requestedText }}</q>
+              {{ $t('draft.said') }} <q
+                class="text-default"
+                dir="auto"
+              >{{ item.requestedText }}</q>
             </p>
 
             <div
@@ -136,7 +139,7 @@ function getIssueTextClass(item: OrderDraftItem): string {
           class="border-t border-default px-4 py-3"
         >
           <p class="eyebrow mb-1.5">
-            Open questions
+            {{ $t('draft.openQuestions') }}
           </p>
           <ul class="space-y-1.5">
             <li
@@ -155,7 +158,7 @@ function getIssueTextClass(item: OrderDraftItem): string {
       </div>
 
       <div class="flex shrink-0 items-baseline justify-between border-t border-default bg-[#fafaf7] px-4 py-3">
-        <span class="text-sm font-medium text-highlighted">Total (PKR)</span>
+        <span class="text-sm font-medium text-highlighted">{{ $t('orders.columns.totalPkr') }}</span>
         <span
           v-if="draft.total !== null"
           class="figure text-lg font-semibold text-highlighted"
@@ -163,7 +166,7 @@ function getIssueTextClass(item: OrderDraftItem): string {
         <span
           v-else
           class="text-sm text-muted"
-        >Pending clarification</span>
+        >{{ $t('draft.pendingClarification') }}</span>
       </div>
     </template>
   </div>

@@ -1,19 +1,27 @@
 export interface NavigationItem {
-  label: string
+  readonly label: string
   /** Fits the five-column mobile tab bar */
-  shortLabel: string
+  readonly shortLabel: string
   icon: string
   to: string
   /** Live count shown next to the label when greater than zero */
   countSource?: 'unreadConversations'
 }
 
+function defineNavigationItem(key: string, item: Omit<NavigationItem, 'label' | 'shortLabel'>): NavigationItem {
+  return {
+    get label() { return translate(`nav.${key}.label`) },
+    get shortLabel() { return translate(`nav.${key}.short`) },
+    ...item,
+  }
+}
+
 export const NAVIGATION_ITEMS: readonly NavigationItem[] = [
-  { label: 'Dashboard', shortLabel: 'Home', icon: 'i-lucide-layout-dashboard', to: '/' },
-  { label: 'Inbox', shortLabel: 'Inbox', icon: 'i-lucide-inbox', to: '/inbox', countSource: 'unreadConversations' },
-  { label: 'Orders', shortLabel: 'Orders', icon: 'i-lucide-clipboard-list', to: '/orders' },
-  { label: 'Products & Inventory', shortLabel: 'Products', icon: 'i-lucide-package', to: '/products' },
-  { label: 'Customers', shortLabel: 'Customers', icon: 'i-lucide-store', to: '/customers' },
+  defineNavigationItem('dashboard', { icon: 'i-lucide-layout-dashboard', to: '/' }),
+  defineNavigationItem('inbox', { icon: 'i-lucide-inbox', to: '/inbox', countSource: 'unreadConversations' }),
+  defineNavigationItem('orders', { icon: 'i-lucide-clipboard-list', to: '/orders' }),
+  defineNavigationItem('products', { icon: 'i-lucide-package', to: '/products' }),
+  defineNavigationItem('customers', { icon: 'i-lucide-store', to: '/customers' }),
 ]
 
 /**

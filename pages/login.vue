@@ -5,7 +5,8 @@ import { useSessionStore } from '~/stores/session'
 import type { SessionUser } from '~/types/user'
 
 definePageMeta({ layout: 'auth', isPublic: true })
-useHead({ title: 'Sign in · OrderSpeak AI' })
+const { t } = useI18n()
+useHead({ title: () => t('auth.pageTitle') })
 
 const route = useRoute()
 const { $auth } = useNuxtApp()
@@ -22,8 +23,8 @@ const errorMessage = ref<string | null>(null)
 const notice = computed(() => errorMessage.value ?? sessionStore.authNotice)
 
 function getMissingFieldMessage(): string | null {
-  if (email.value.trim().length === 0) return 'Enter your email address.'
-  if (!isMockMode && password.value.length === 0) return 'Enter your password.'
+  if (email.value.trim().length === 0) return t('auth.enterEmail')
+  if (!isMockMode && password.value.length === 0) return t('auth.enterPassword')
   return null
 }
 
@@ -36,7 +37,7 @@ async function completeSignIn(action: () => Promise<void>) {
     await navigateTo(getSafeRedirect(route.query.redirect), { replace: true })
   }
   catch (error) {
-    errorMessage.value = error instanceof Error ? error.message : 'Sign-in failed. Please try again.'
+    errorMessage.value = error instanceof Error ? error.message : t('auth.signInFailed')
   }
   finally {
     isSubmitting.value = false
@@ -68,19 +69,22 @@ function togglePasswordVisibility() {
 
     <main class="flex items-start justify-center px-5 py-8 sm:py-12 lg:items-center lg:px-12">
       <div class="w-full max-w-md">
-        <p class="flex items-center gap-3 text-sm font-semibold tracking-[0.18em] text-petrol-500 uppercase">
+        <div class="mb-6 flex justify-end">
+          <LocaleSwitch />
+        </div>
+        <p class="flex items-center gap-3 text-sm font-semibold tracking-[0.18em] text-petrol-500 uppercase rtl:text-base rtl:tracking-normal">
           <UIcon
             name="i-lucide-warehouse"
             class="size-7"
             aria-hidden="true"
           />
-          Distributor portal
+          {{ $t('auth.portal') }}
         </p>
         <h1 class="mt-5 text-3xl font-bold tracking-tight text-highlighted sm:text-4xl">
-          Welcome back
+          {{ $t('auth.welcome') }}
         </h1>
         <p class="mt-2 text-muted">
-          Sign in to manage orders and inventory.
+          {{ $t('auth.intro') }}
         </p>
 
         <form
@@ -98,7 +102,7 @@ function togglePasswordVisibility() {
           />
 
           <UFormField
-            label="Email address"
+            :label="$t('auth.email')"
             name="email"
             :ui="{ label: 'font-semibold text-highlighted' }"
           >
@@ -110,6 +114,7 @@ function togglePasswordVisibility() {
               autocomplete="username"
               inputmode="email"
               placeholder="you@distributor.pk"
+              dir="ltr"
               class="w-full"
               autofocus
             />
@@ -117,7 +122,7 @@ function togglePasswordVisibility() {
 
           <UFormField
             v-if="!isMockMode"
-            label="Password"
+            :label="$t('auth.password')"
             name="password"
             :ui="{ label: 'font-semibold text-highlighted' }"
           >
@@ -136,7 +141,7 @@ function togglePasswordVisibility() {
                   variant="link"
                   size="sm"
                   :icon="isPasswordVisible ? 'i-lucide-eye-off' : 'i-lucide-eye'"
-                  :aria-label="isPasswordVisible ? 'Hide password' : 'Show password'"
+                  :aria-label="isPasswordVisible ? $t('auth.hidePassword') : $t('auth.showPassword')"
                   :aria-pressed="isPasswordVisible"
                   @click="togglePasswordVisibility"
                 />
@@ -148,7 +153,7 @@ function togglePasswordVisibility() {
             type="submit"
             block
             size="xl"
-            label="Sign in"
+            :label="$t('auth.signIn')"
             trailing-icon="i-lucide-arrow-right"
             class="bg-brand-night font-semibold hover:bg-petrol-700"
             :loading="isSubmitting"
@@ -158,7 +163,7 @@ function togglePasswordVisibility() {
             v-if="!isMockMode"
             class="text-sm text-muted"
           >
-            Forgot your password? Ask your administrator to reset it.
+            {{ $t('auth.forgot') }}
           </p>
         </form>
 
@@ -168,7 +173,7 @@ function togglePasswordVisibility() {
             role="separator"
           >
             <span class="h-px flex-1 bg-ink-200" />
-            Or try a demo account
+            {{ $t('auth.orDemo') }}
             <span class="h-px flex-1 bg-ink-200" />
           </div>
 
@@ -179,9 +184,9 @@ function togglePasswordVisibility() {
             >
               <button
                 type="button"
-                class="flex w-full items-center gap-4 rounded-lg border border-default bg-default px-4 py-3 text-left transition-colors hover:border-petrol-300 hover:bg-petrol-50/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:opacity-60"
+                class="flex w-full items-center gap-4 rounded-lg border border-default bg-default px-4 py-3 text-start transition-colors hover:border-petrol-300 hover:bg-petrol-50/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:opacity-60"
                 :disabled="isSubmitting"
-                :aria-label="`Continue as ${ROLE_LABELS[user.role]}, ${user.fullName}`"
+                :aria-label="$t('auth.continueAs', { role: ROLE_LABELS[user.role], name: user.fullName })"
                 @click="continueAsDemoUser(user)"
               >
                 <span
@@ -203,7 +208,7 @@ function togglePasswordVisibility() {
           </ul>
 
           <p class="mt-6 text-center text-sm text-muted">
-            Demo accounts don’t require a password.
+            {{ $t('auth.demoNoPassword') }}
           </p>
         </template>
       </div>

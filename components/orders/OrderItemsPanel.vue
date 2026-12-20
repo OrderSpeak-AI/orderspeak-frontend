@@ -6,26 +6,25 @@ defineProps<{
 }>()
 
 function formatQuantity(quantity: number, unit: 'unit' | 'carton'): string {
-  if (unit === 'carton') return `${formatNumber(quantity)} ${quantity === 1 ? 'carton' : 'cartons'}`
-  return `${formatNumber(quantity)} ${quantity === 1 ? 'unit' : 'units'}`
+  return translatePlural(unit === 'carton' ? 'units.carton' : 'units.unit', quantity)
 }
 
 /** Price is per sale unit: a carton line is priced per carton. */
 function getPriceUnit(unit: 'unit' | 'carton'): string {
-  return unit === 'carton' ? '/ ctn' : '/ unit'
+  return unit === 'carton' ? translate('orders.perCarton') : translate('orders.perUnit')
 }
 </script>
 
 <template>
   <SectionPanel
-    title="Items"
-    :meta="`${order.items.length} ${order.items.length === 1 ? 'line' : 'lines'}`"
+    :title="$t('orders.items')"
+    :meta="translatePlural('orders.lines', order.items.length)"
     is-flush
   >
     <EmptyState
       v-if="order.items.length === 0"
-      title="No items yet"
-      description="Items appear once the assistant has matched the retailer's request to the catalogue."
+      :title="$t('orders.noItems')"
+      :description="$t('orders.noItemsHint')"
     />
 
     <template v-else>
@@ -34,27 +33,27 @@ function getPriceUnit(unit: 'unit' | 'carton'): string {
           <tr class="border-b border-default">
             <th
               scope="col"
-              class="h-9 px-4 text-left font-medium"
+              class="h-9 px-4 text-start font-medium"
             >
-              Product
+              {{ $t('products.columns.product') }}
             </th>
             <th
               scope="col"
-              class="hidden h-9 px-3 text-right font-medium sm:table-cell"
+              class="hidden h-9 px-3 text-end font-medium sm:table-cell"
             >
-              Quantity
+              {{ $t('orders.columns.quantity') }}
             </th>
             <th
               scope="col"
-              class="hidden h-9 px-3 text-right font-medium sm:table-cell"
+              class="hidden h-9 px-3 text-end font-medium sm:table-cell"
             >
-              Price
+              {{ $t('orders.columns.price') }}
             </th>
             <th
               scope="col"
-              class="h-9 px-4 text-right font-medium"
+              class="h-9 px-4 text-end font-medium"
             >
-              Amount
+              {{ $t('orders.columns.amount') }}
             </th>
           </tr>
         </thead>
@@ -65,7 +64,9 @@ function getPriceUnit(unit: 'unit' | 'carton'): string {
           >
             <td class="px-4 py-2.5">
               <p class="font-medium text-highlighted">
-                {{ item.productName }} <span class="font-normal text-muted">{{ item.packSize }}</span>
+                {{ item.productName }} <span
+                  class="font-normal text-muted"
+                >{{ item.packSize }}</span>
               </p>
               <p class="mt-0.5 font-mono text-xs text-muted">
                 {{ item.sku }}
@@ -75,13 +76,13 @@ function getPriceUnit(unit: 'unit' | 'carton'): string {
                 {{ formatQuantity(item.quantity, item.unit) }} × {{ formatNumber(item.unitPrice) }} {{ getPriceUnit(item.unit) }}
               </p>
             </td>
-            <td class="figure hidden px-3 py-2.5 text-right whitespace-nowrap sm:table-cell">
+            <td class="figure hidden px-3 py-2.5 text-end whitespace-nowrap sm:table-cell">
               {{ formatQuantity(item.quantity, item.unit) }}
             </td>
-            <td class="figure hidden px-3 py-2.5 text-right whitespace-nowrap text-muted sm:table-cell">
+            <td class="figure hidden px-3 py-2.5 text-end whitespace-nowrap text-muted sm:table-cell">
               {{ formatNumber(item.unitPrice) }} <span class="text-xs">{{ getPriceUnit(item.unit) }}</span>
             </td>
-            <td class="figure px-4 py-2.5 text-right align-top font-medium text-highlighted sm:align-middle">
+            <td class="figure px-4 py-2.5 text-end align-top font-medium text-highlighted sm:align-middle">
               {{ formatNumber(item.lineTotal) }}
             </td>
           </tr>
@@ -93,14 +94,14 @@ function getPriceUnit(unit: 'unit' | 'carton'): string {
           v-if="order.subtotal !== null && order.subtotal !== order.total"
           class="flex justify-between text-muted"
         >
-          <dt>Subtotal</dt>
+          <dt>{{ $t('orders.subtotal') }}</dt>
           <dd class="figure">
             {{ formatNumber(order.subtotal) }}
           </dd>
         </div>
         <div class="flex items-baseline justify-between">
           <dt class="font-medium text-highlighted">
-            Total (PKR)
+            {{ $t('orders.columns.totalPkr') }}
           </dt>
           <dd
             v-if="order.total !== null"
@@ -112,7 +113,7 @@ function getPriceUnit(unit: 'unit' | 'carton'): string {
             v-else
             class="text-muted"
           >
-            Pending clarification
+            {{ $t('draft.pendingClarification') }}
           </dd>
         </div>
       </dl>

@@ -3,6 +3,7 @@ import { CONVERSATION_FILTERS, type ConversationFilter } from '~/constants/inbox
 import type { EntityId } from '~/types/api'
 import type { Conversation } from '~/types/inbox'
 
+const { t } = useI18n()
 const props = defineProps<{
   conversations: Conversation[] | null
   selectedId: EntityId | null
@@ -50,7 +51,9 @@ const visibleConversations = computed(() =>
 )
 
 function getPreview(conversation: Conversation): string {
-  if (conversation.pendingQuestion) return `Asked: ${conversation.pendingQuestion}`
+  if (conversation.pendingQuestion) return t('inbox.asked', { question: isolate(conversation.pendingQuestion) })
+  // The backend sends this fixed preview for voice notes; show it in the app language.
+  if (conversation.latestVoiceNote && conversation.lastMessagePreview === 'Voice note') return t('inbox.voiceNote')
   return conversation.lastMessagePreview
 }
 </script>
@@ -61,14 +64,14 @@ function getPreview(conversation: Conversation): string {
       <UInput
         v-model="searchTerm"
         icon="i-lucide-search"
-        placeholder="Search retailer or order"
+        :placeholder="$t('inbox.searchPlaceholder')"
         size="sm"
         class="w-full"
-        aria-label="Search conversations"
+        :aria-label="$t('inbox.searchLabel')"
       />
       <div
         role="group"
-        aria-label="Filter conversations"
+        :aria-label="$t('inbox.filterLabel')"
         class="flex gap-1"
       >
         <button
@@ -115,8 +118,8 @@ function getPreview(conversation: Conversation): string {
 
       <EmptyState
         v-else-if="visibleConversations.length === 0"
-        :title="sortedConversations.length === 0 ? 'No conversations yet' : 'No matching conversations'"
-        :description="sortedConversations.length === 0 ? 'Retailer messages will appear here as they arrive.' : 'Try another filter or search term.'"
+        :title="sortedConversations.length === 0 ? $t('inbox.noConversations') : $t('inbox.noMatches')"
+        :description="sortedConversations.length === 0 ? $t('inbox.noConversationsHint') : $t('inbox.noMatchesHint')"
       />
 
       <ul v-else>
@@ -132,7 +135,7 @@ function getPreview(conversation: Conversation): string {
           >
             <span
               v-if="conversation.id === selectedId"
-              class="absolute inset-y-0 left-0 w-0.5 bg-primary"
+              class="absolute inset-y-0 start-0 w-0.5 bg-primary"
               aria-hidden="true"
             />
             <span
@@ -157,6 +160,7 @@ function getPreview(conversation: Conversation): string {
                 <span
                   class="min-w-0 flex-1 truncate text-[13px]"
                   :class="conversation.unreadCount > 0 ? 'text-default' : 'text-muted'"
+                  dir="auto"
                 >
                   <UIcon
                     v-if="conversation.latestVoiceNote && conversation.lastMessagePreview === 'Voice note'"
@@ -167,7 +171,7 @@ function getPreview(conversation: Conversation): string {
                 <span
                   v-if="conversation.unreadCount > 0"
                   class="figure flex h-4 min-w-4 shrink-0 items-center justify-center rounded-full bg-primary px-1 text-[10px] font-semibold text-white"
-                >{{ conversation.unreadCount }}<span class="sr-only"> unread</span></span>
+                >{{ conversation.unreadCount }}<span class="sr-only"> {{ $t('inbox.unreadWord') }}</span></span>
               </span>
               <span
                 v-if="conversation.activeDraftStatus"

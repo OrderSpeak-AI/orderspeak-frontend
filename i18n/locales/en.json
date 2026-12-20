@@ -1,0 +1,464 @@
+{
+  "account": {
+    "demoRole": "Demo role",
+    "language": "Language",
+    "menu": "Account menu, {name}, {role}",
+    "signOut": "Sign out"
+  },
+  "auth": {
+    "continueAs": "Continue as {role}, {name}",
+    "demoNoPassword": "Demo accounts don’t require a password.",
+    "email": "Email address",
+    "enterEmail": "Enter your email address.",
+    "enterPassword": "Enter your password.",
+    "forgot": "Forgot your password? Ask your administrator to reset it.",
+    "hidePassword": "Hide password",
+    "intro": "Sign in to manage orders and inventory.",
+    "notConfigured": "Sign-in is not configured for this environment.",
+    "notice": {
+      "expired": "Your session expired. Please sign in again.",
+      "noAccess": "This account does not have access to the distributor dashboard."
+    },
+    "orDemo": "Or try a demo account",
+    "pageTitle": "Sign in · OrderSpeak AI",
+    "password": "Password",
+    "portal": "Distributor portal",
+    "serviceUnreachable": "Could not reach the sign-in service. Check your connection.",
+    "showPassword": "Show password",
+    "signIn": "Sign in",
+    "signInFailed": "Sign-in failed. Please try again.",
+    "tooManyAttempts": "Too many attempts. Wait a minute and try again.",
+    "useDemoAccount": "Use one of the demo accounts listed below.",
+    "welcome": "Welcome back",
+    "wrongCredentials": "Email or password is incorrect."
+  },
+  "brand": {
+    "name": "OrderSpeak AI",
+    "sample": {
+      "customer": "Madina Kiryana",
+      "item1": "Knorr Chicken Noodles × 1 carton",
+      "item2": "Sufi Cooking Oil 1 L × 6",
+      "quote": "“Pichlay haftay wala order bhej dein, bas oil double kar dein.”",
+      "summary": "Order summary"
+    },
+    "subtitle": "Take orders in Urdu, Roman Urdu or English. Check prices and stock before the retailer confirms.",
+    "taglineIn": "Voice notes in.",
+    "taglineOut": "Confirmed orders out."
+  },
+  "common": {
+    "back": "Back",
+    "cancel": "Cancel",
+    "clearFilters": "Clear filters",
+    "close": "Close",
+    "confirm": "Confirm",
+    "couldNotLoad": "Could not load data",
+    "demoData": "Demo data",
+    "demoDataHint": "Sample records. The FastAPI backend is not connected.",
+    "loading": "Loading…",
+    "more": "{n} more",
+    "nextPage": "Next page",
+    "notPricedYet": "Not priced yet",
+    "open": "{n} open",
+    "pkr": "PKR",
+    "previousPage": "Previous page",
+    "range": "{start}–{end} of {total}",
+    "refresh": "Refresh",
+    "review": "Review",
+    "save": "Save",
+    "select": "Select",
+    "total": "Total",
+    "tryAgain": "Try again",
+    "viewAll": "View all"
+  },
+  "customers": {
+    "all": "All customers",
+    "back": "Back to customers",
+    "clearSearch": "Clear search",
+    "details": "Retailer details",
+    "filterInOrders": "Filter in Orders",
+    "lastOrder": "Last order",
+    "location": "Location",
+    "noMatch": "No retailers match",
+    "noMatchHint": "Try a different name, phone number or area.",
+    "noOrdersHint": "Orders from this retailer will appear here.",
+    "noneYet": "No retailers yet",
+    "noneYetHint": "Retailer records from the backend will be listed here.",
+    "noneYetShort": "None yet",
+    "notFound": "Retailer not found",
+    "orderHistory": "Order history",
+    "owner": "Owner",
+    "phone": "Phone",
+    "retailers": "Retailers",
+    "searchLabel": "Search retailers",
+    "searchPlaceholder": "Search shop, owner, phone or area"
+  },
+  "dashboard": {
+    "clerk": {
+      "awaitingRetailer": "Awaiting retailer",
+      "figures": "Order desk figures",
+      "needsClarification": "Needs clarification",
+      "noRequestSelected": "No request selected",
+      "noRequestSelectedHint": "Pick a request on the left to listen, check the draft and reply.",
+      "nothingToFulfil": "Nothing to fulfil",
+      "nothingToFulfilHint": "Orders appear here once the retailer confirms and stock is reserved.",
+      "openInbox": "Open inbox",
+      "readyToFulfil": "Ready to fulfil",
+      "request": "Request",
+      "title": "Order desk",
+      "unreadMessages": "Unread messages"
+    },
+    "manager": {
+      "catalogueProducts": "Catalogue products",
+      "confirmedValue": "Confirmed value",
+      "figures": "Inventory figures",
+      "importCsv": "Import CSV",
+      "lowStockProducts": "Low-stock products",
+      "openCatalogue": "Open catalogue",
+      "ordersToFulfil": "Orders to fulfil",
+      "overview": "Overview",
+      "title": "Inventory overview"
+    },
+    "requests": {
+      "empty": "No open requests",
+      "emptyHint": "New retailer messages and order drafts will appear here.",
+      "from": "Request from {name}",
+      "openInInbox": "Open {name} in the Inbox",
+      "title": "Incoming requests"
+    }
+  },
+  "draft": {
+    "askRetailer": "Ask the retailer:",
+    "itemsCount": "Items · {n}",
+    "noActive": "No active order draft",
+    "noActiveHint": "A draft appears here once the assistant reads an order request in this conversation.",
+    "noneYet": "No draft yet. It appears once the assistant reads the request.",
+    "openQuestions": "Open questions",
+    "pendingClarification": "Pending clarification",
+    "qtyUnknown": "Qty?",
+    "said": "Said:",
+    "short": "Draft",
+    "sizeUnknown": "size?",
+    "title": "Order draft",
+    "toResolve": "{n} to resolve",
+    "unmatched": "Unmatched item"
+  },
+  "errors": {
+    "conflict": "This record was changed by someone else. Refresh and try again.",
+    "forbidden": "You do not have permission to perform this action.",
+    "invalid": "Some of the submitted values are invalid.",
+    "network": "Unable to reach the server. Check your connection and try again.",
+    "notFound": "The requested record could not be found.",
+    "server": "Something went wrong on the server. Please try again.",
+    "unauthorized": "Your session has expired. Please sign in again."
+  },
+  "form": {
+    "notNegative": "Cannot be negative",
+    "required": "Required",
+    "wholeUnits": "Use whole units"
+  },
+  "import": {
+    "added": "Added",
+    "another": "Import another file",
+    "browse": "or click to browse · up to 2 MB",
+    "chooseCsv": "Choose a .csv file.",
+    "description": "Upload a CSV to add products or update prices and stock. Rows are matched by SKU.",
+    "done": "Done",
+    "drop": "Drop a CSV file here",
+    "failed": "Import failed",
+    "fixRows": "Fix these rows in your file and import it again. Rows without errors were already saved.",
+    "import": "Import",
+    "imported": "{n} product imported | {n} products imported",
+    "pricesNote": "Prices in PKR. Stock is the total number of units on hand.",
+    "problem": "Problem",
+    "requiredColumns": "Required columns",
+    "row": "Row",
+    "showingFirst": "Showing the first {shown} of {total} problems.",
+    "skipped": "Skipped",
+    "template": "Template",
+    "title": "Import catalogue",
+    "tooLarge": "File is larger than {mb} MB.",
+    "updated": "Updated"
+  },
+  "inbox": {
+    "asked": "Asked: {question}",
+    "backToConversations": "Back to conversations",
+    "backToInbox": "Back to inbox",
+    "conversation": "Conversation",
+    "conversations": "Conversations",
+    "draftGuidance": {
+      "cancelled": "This order was cancelled.",
+      "confirmed": "Confirmed by the retailer. Stock is reserved.",
+      "draft": "The assistant is still reading this request.",
+      "fulfilled": "Delivered to the retailer.",
+      "needs_clarification": "Waiting for the retailer to answer the open questions.",
+      "ready": "Summary sent for approval. Only the retailer can confirm this order."
+    },
+    "filter": {
+      "all": "All",
+      "needs_clarification": "Clarify",
+      "ready": "Awaiting",
+      "unread": "Unread"
+    },
+    "filterLabel": "Filter conversations",
+    "itemIssue": {
+      "ambiguous": "Needs choice",
+      "insufficient_stock": "Insufficient stock",
+      "not_found": "Not in catalogue"
+    },
+    "messagesLabel": "Conversation messages",
+    "newMessages": "New messages",
+    "noConversations": "No conversations yet",
+    "noConversationsHint": "Retailer messages will appear here as they arrive.",
+    "noMatches": "No matching conversations",
+    "noMatchesHint": "Try another filter or search term.",
+    "noReplyPermission": "You do not have permission to reply",
+    "notFound": "Conversation not found",
+    "notFoundHint": "It may have been removed, or the link is out of date.",
+    "processing": {
+      "extracting": "Reading order details…",
+      "failed": "Could not process this message",
+      "received": "Received, waiting to process…",
+      "transcribing": "Transcribing voice note…"
+    },
+    "replyHint": "Enter to send, Shift + Enter for a new line. Only the retailer can confirm an order.",
+    "replyLabel": "Reply to the retailer",
+    "replyNotSent": "Reply not sent",
+    "replyPlaceholder": "Reply to the retailer…",
+    "replySentTo": "Reply sent to {name}",
+    "searchLabel": "Search conversations",
+    "searchPlaceholder": "Search retailer or order",
+    "selectConversation": "Select a conversation",
+    "selectConversationHint": "Review voice notes, transcripts and order drafts, and reply when the assistant needs more detail.",
+    "send": "Send",
+    "sender": {
+      "assistant": "Assistant",
+      "retailer": "Retailer",
+      "staff": "Staff"
+    },
+    "simulate": "Simulate voice note",
+    "simulatedHint": "Watch it move through transcription and extraction.",
+    "simulatedTitle": "Voice note received",
+    "simulationUnavailable": "Simulation unavailable",
+    "suggested": "Suggested:",
+    "syncPaused": "Live updates paused, retrying…",
+    "transcript": "Transcript",
+    "unreadWord": "unread",
+    "voiceNote": "Voice note"
+  },
+  "language": {
+    "menuItem": "اردو میں دیکھیں",
+    "switchLabel": "Switch to Urdu",
+    "switchTo": "اردو"
+  },
+  "nav": {
+    "customers": {
+      "label": "Customers",
+      "short": "Customers"
+    },
+    "dashboard": {
+      "label": "Dashboard",
+      "short": "Home"
+    },
+    "drawer": "Navigation",
+    "homeLink": "OrderSpeak AI, dashboard",
+    "inbox": {
+      "label": "Inbox",
+      "short": "Inbox"
+    },
+    "main": "Main navigation",
+    "open": "Open navigation",
+    "orders": {
+      "label": "Orders",
+      "short": "Orders"
+    },
+    "products": {
+      "label": "Products & Inventory",
+      "short": "Products"
+    },
+    "unread": ", {n} unread"
+  },
+  "orderStatus": {
+    "cancelled": {
+      "description": "Cancelled; reserved stock released",
+      "label": "Cancelled"
+    },
+    "confirmed": {
+      "description": "Approved by retailer; stock reserved",
+      "label": "Confirmed"
+    },
+    "draft": {
+      "description": "AI is preparing the order draft",
+      "label": "Draft"
+    },
+    "fulfilled": {
+      "description": "Delivered to the retailer",
+      "label": "Fulfilled"
+    },
+    "needs_clarification": {
+      "description": "Missing or ambiguous details",
+      "label": "Needs clarification"
+    },
+    "ready": {
+      "description": "Checked order sent to the retailer for approval",
+      "label": "Awaiting retailer"
+    }
+  },
+  "orders": {
+    "all": "All orders",
+    "backToOrders": "Back to orders",
+    "cancelBeforeConfirm": "The retailer will no longer be able to confirm this order. This cannot be undone.",
+    "cancelConfirmTitle": "Cancel {number}?",
+    "cancelFailed": "Could not cancel the order",
+    "cancelOrder": "Cancel order",
+    "cancelReleasesStock": "Its reserved stock will be released back to inventory. This cannot be undone.",
+    "columns": {
+      "action": "Action",
+      "amount": "Amount",
+      "items": "Items",
+      "order": "Order",
+      "placed": "Placed",
+      "price": "Price",
+      "quantity": "Quantity",
+      "retailer": "Retailer",
+      "status": "Status",
+      "totalPkr": "Total (PKR)"
+    },
+    "confirmedByRetailer": "Confirmed by retailer",
+    "detailTitle": "Order {number}",
+    "downloadInvoiceFor": "Download invoice for {number}",
+    "draftedFromMessage": "Order drafted from retailer message",
+    "filterByStatus": "Filter by status",
+    "fulfilConfirmDescription": "Use this once the goods have been delivered to {customer}.",
+    "fulfilConfirmTitle": "Mark {number} as fulfilled?",
+    "invoice": "Invoice",
+    "invoiceFailed": "Invoice download failed",
+    "invoicePdf": "Invoice PDF",
+    "items": "Items",
+    "keepOrder": "Keep order",
+    "lastUpdated": "Last updated · {status}",
+    "lines": "{n} line | {n} lines",
+    "markFulfilled": "Mark fulfilled",
+    "noItems": "No items yet",
+    "noItemsHint": "Items appear once the assistant has matched the retailer's request to the catalogue.",
+    "noMatches": "No orders match these filters",
+    "noMatchesHint": "Try another status or search term.",
+    "noneYet": "No orders yet",
+    "noneYetHint": "Orders appear here once the assistant drafts them from retailer messages.",
+    "notFound": "Order not found",
+    "onlyRetailerConfirms": "Only the retailer can confirm this order. Staff can help clarify details in the conversation.",
+    "openConversation": "Open conversation",
+    "pending": "Pending",
+    "perCarton": "/ ctn",
+    "perUnit": "/ unit",
+    "removeRetailerFilter": "Remove retailer filter",
+    "retailerFilter": "Retailer:",
+    "retailerProfile": "Retailer profile & history",
+    "reviewFor": "Review {number} for {customer}",
+    "searchLabel": "Search orders",
+    "searchPlaceholder": "Search order number or retailer",
+    "selectedRetailer": "Selected retailer",
+    "subtotal": "Subtotal",
+    "summary": "Order summary",
+    "timeline": "Timeline",
+    "updateFailed": "Could not update the order"
+  },
+  "products": {
+    "catalogue": "Catalogue",
+    "columns": {
+      "actions": "Actions",
+      "available": "Available",
+      "category": "Category",
+      "pack": "Pack",
+      "product": "Product",
+      "retailUnit": "Retail / unit",
+      "stockStatus": "Stock status",
+      "stockUnits": "Stock (units)",
+      "wholesaleCarton": "Wholesale / ctn",
+      "wholesaleUnit": "Wholesale / unit"
+    },
+    "edit": "Edit product",
+    "editNamed": "Edit {name}",
+    "editShort": "Edit",
+    "filterByStock": "Filter by stock",
+    "healthy": "Stock levels are healthy",
+    "healthyHint": "No product is below its low-stock level.",
+    "noMatch": "No products match",
+    "noMatchHint": "Try another search term or filter.",
+    "noneFound": "No products found",
+    "noneYet": "No products yet",
+    "noneYetHint": "Import your catalogue from a CSV file to get started.",
+    "notSaved": "Changes not saved",
+    "pricesPkr": "Prices (PKR)",
+    "recheckNote": "If a change affects an order already sent to a retailer, the backend rechecks it at confirmation and asks the retailer to approve again.",
+    "retailUnit": "Retail price per unit",
+    "saveChanges": "Save changes",
+    "searchAll": "Search name, brand, SKU or category",
+    "searchLabel": "Search products by name or SKU",
+    "searchPlaceholder": "Search name or SKU",
+    "searchShort": "Search products",
+    "stock": "Stock",
+    "stockHelp": "{preview} · enter the counted total, not a change",
+    "tryDifferentSearch": "Try a different name or SKU.",
+    "unitsOnHand": "Units on hand",
+    "unitsPerCarton": "{n} units per carton",
+    "viewOnly": "View only",
+    "wholesale": "Wholesale",
+    "wholesaleCarton": "Wholesale price per carton",
+    "wholesaleUnit": "Wholesale price per unit"
+  },
+  "roles": {
+    "inventory_manager": "Inventory manager",
+    "order_clerk": "Order clerk"
+  },
+  "stock": {
+    "allProducts": "All products",
+    "catalogue": "catalogue",
+    "changeHint": "{change} units from the current count",
+    "close": "Close stock update",
+    "confirmDescription": "This replaces the current count of {current} units. Enter everything on hand, not just the new delivery.",
+    "confirmTitle": "Set {name} to {units} units?",
+    "countInvalid": "Enter a whole number, 0 or more.",
+    "countLabel": "Units on hand after count",
+    "currentlyAvailable": "Currently available",
+    "filter": "Stock filter",
+    "levels": "Stock levels",
+    "lowShort": "Low",
+    "noLowStock": "No low-stock products",
+    "pricesNote": "Prices are edited in the {catalogue}.",
+    "review": "Review stock update",
+    "rowLabel": "{name}, {units}, {status}. Update stock",
+    "savedToast": "{name}: {units} units",
+    "selectProduct": "Select a product",
+    "selectProductHint": "Pick a product in the table to update its stock after a count.",
+    "status": {
+      "in": "In stock",
+      "low": "Low stock",
+      "out": "Out of stock"
+    },
+    "update": "Update stock"
+  },
+  "time": {
+    "daysAgo": "{n}d ago",
+    "hoursAgo": "{n}h ago",
+    "justNow": "just now",
+    "minutesAgo": "{n}m ago",
+    "today": "Today",
+    "yesterday": "Yesterday"
+  },
+  "units": {
+    "carton": "{n} carton | {n} cartons",
+    "ctnShort": "{n} ctn",
+    "item": "{n} item | {n} items",
+    "order": "{n} order | {n} orders",
+    "pcsShort": "{n} pcs",
+    "unit": "{n} unit | {n} units",
+    "unitsWord": "units"
+  },
+  "voice": {
+    "pause": "Pause voice note",
+    "play": "Play voice note",
+    "progress": "Playback progress",
+    "recordingUnavailable": "Recording unavailable",
+    "unavailable": "Voice note unavailable"
+  }
+}

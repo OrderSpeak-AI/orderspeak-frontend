@@ -2,6 +2,7 @@
 import type { OrderListParams } from '~/types/order'
 import { toApiError } from '~/utils/apiError'
 
+const { t } = useI18n()
 const HISTORY_PAGE_SIZE = 10
 const SKELETON_ROW_COUNT = 5
 
@@ -14,8 +15,8 @@ const { data: customer, status, error, refresh, conversation } = useCustomerDeta
 const currentCustomer = computed(() => (customer.value?.id === customerId.value ? customer.value : null))
 const isNotFound = computed(() => error.value && toApiError(error.value).status === 404)
 
-const pageTitle = computed(() => currentCustomer.value?.shopName ?? 'Retailer')
-useHead({ title: () => `${pageTitle.value} · OrderSpeak AI` })
+const pageTitle = computed(() => currentCustomer.value?.shopName ?? t('orders.columns.retailer'))
+useHead({ title: () => `${pageTitle.value} · ${t('brand.name')}` })
 
 // Order history
 const historyPage = ref(1)
@@ -48,7 +49,7 @@ const historyMeta = computed(() => {
   const { page, pageSize, total, items } = currentHistory.value
   if (total === 0) return undefined
   const firstIndex = (page - 1) * pageSize + 1
-  return `${firstIndex}–${firstIndex + items.length - 1} of ${formatNumber(total)}`
+  return translate('common.range', { start: formatNumber(firstIndex), end: formatNumber(firstIndex + items.length - 1), total: formatNumber(total) })
 })
 </script>
 
@@ -56,15 +57,15 @@ const historyMeta = computed(() => {
   <AppPage
     :title="pageTitle"
     back-to="/customers"
-    back-label="Back to customers"
+    :back-label="$t('customers.back')"
   >
     <SectionPanel
       v-if="isNotFound"
-      title="Retailer"
+      :title="$t('orders.columns.retailer')"
     >
       <EmptyState
-        title="Retailer not found"
-        description="It may have been removed, or the link is out of date."
+        :title="$t('customers.notFound')"
+        :description="$t('inbox.notFoundHint')"
       >
         <template #actions>
           <UButton
@@ -72,7 +73,7 @@ const historyMeta = computed(() => {
             size="sm"
             color="neutral"
             variant="outline"
-            label="All customers"
+            :label="$t('customers.all')"
           />
         </template>
       </EmptyState>
@@ -80,7 +81,7 @@ const historyMeta = computed(() => {
 
     <SectionPanel
       v-else-if="error && !currentCustomer"
-      title="Retailer"
+      :title="$t('orders.columns.retailer')"
     >
       <ErrorState
         :message="error.message"
@@ -96,7 +97,7 @@ const historyMeta = computed(() => {
       <!-- Profile -->
       <section
         class="rounded-lg border border-default bg-default"
-        aria-label="Retailer details"
+        :aria-label="$t('customers.details')"
       >
         <div
           v-if="!currentCustomer"
@@ -132,12 +133,13 @@ const historyMeta = computed(() => {
                   name="i-lucide-phone"
                   class="mt-0.5 size-4 text-muted"
                 />
-                <span class="sr-only">Phone</span>
+                <span class="sr-only">{{ $t('customers.phone') }}</span>
               </dt>
               <dd class="figure">
                 <a
                   :href="`tel:${currentCustomer.phone.replace(/\s+/g, '')}`"
                   class="text-highlighted hover:underline"
+                  dir="ltr"
                 >{{ currentCustomer.phone }}</a>
               </dd>
             </div>
@@ -147,7 +149,7 @@ const historyMeta = computed(() => {
                   name="i-lucide-map-pin"
                   class="mt-0.5 size-4 text-muted"
                 />
-                <span class="sr-only">Location</span>
+                <span class="sr-only">{{ $t('customers.location') }}</span>
               </dt>
               <dd class="text-default">
                 {{ currentCustomer.area }}, {{ currentCustomer.city }}
@@ -158,7 +160,7 @@ const historyMeta = computed(() => {
           <dl class="grid grid-cols-2 divide-x divide-default border-t border-default">
             <div class="px-4 py-3">
               <dt class="eyebrow">
-                Orders
+                {{ $t('nav.orders.label') }}
               </dt>
               <dd class="figure mt-0.5 text-xl font-semibold text-highlighted">
                 {{ formatNumber(currentCustomer.totalOrders) }}
@@ -166,7 +168,7 @@ const historyMeta = computed(() => {
             </div>
             <div class="px-4 py-3">
               <dt class="eyebrow">
-                Last order
+                {{ $t('customers.lastOrder') }}
               </dt>
               <dd
                 v-if="currentCustomer.lastOrderAt"
@@ -182,7 +184,7 @@ const historyMeta = computed(() => {
                 v-else
                 class="mt-1 text-sm text-muted"
               >
-                None yet
+                {{ $t('customers.noneYetShort') }}
               </dd>
             </div>
           </dl>
@@ -197,7 +199,7 @@ const historyMeta = computed(() => {
               color="neutral"
               variant="outline"
               icon="i-lucide-messages-square"
-              label="Open conversation"
+              :label="$t('orders.openConversation')"
             />
           </div>
         </template>
@@ -206,7 +208,7 @@ const historyMeta = computed(() => {
       <!-- Order history -->
       <div>
         <SectionPanel
-          title="Order history"
+          :title="$t('customers.orderHistory')"
           :meta="historyMeta"
           is-flush
         >
@@ -217,7 +219,7 @@ const historyMeta = computed(() => {
               color="neutral"
               variant="ghost"
               trailing-icon="i-lucide-arrow-right"
-              label="Filter in Orders"
+              :label="$t('customers.filterInOrders')"
             />
           </template>
 
@@ -246,8 +248,8 @@ const historyMeta = computed(() => {
 
           <EmptyState
             v-else-if="currentHistory.items.length === 0"
-            title="No orders yet"
-            description="Orders from this retailer will appear here."
+            :title="$t('orders.noneYet')"
+            :description="$t('customers.noOrdersHint')"
           />
 
           <div

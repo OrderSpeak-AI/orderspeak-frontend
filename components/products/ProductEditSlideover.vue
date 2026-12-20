@@ -6,6 +6,7 @@ import { toApiError } from '~/utils/apiError'
 
 type EditableField = keyof Required<ProductUpdatePayload>
 
+const { t, localeProperties } = useI18n()
 const props = defineProps<{
   product: Product | null
 }>()
@@ -18,6 +19,8 @@ const isOpen = defineModel<boolean>('open', { required: true })
 
 const api = useApi()
 const toast = useToast()
+// Edit panels open from the reading end: right in English, left in Urdu.
+const endSide = computed(() => (localeProperties.value.dir === 'rtl' ? 'left' : 'right'))
 
 const EDITABLE_FIELDS: EditableField[] = ['wholesaleUnitPrice', 'wholesaleCartonPrice', 'retailUnitPrice', 'stockUnits']
 
@@ -57,11 +60,11 @@ function validate(state: Partial<Record<EditableField, number | undefined>>): Fo
   const errors: FormError[] = []
   for (const field of EDITABLE_FIELDS) {
     const value = state[field]
-    if (value === undefined || value === null || Number.isNaN(value)) errors.push({ name: field, message: 'Required' })
-    else if (value < 0) errors.push({ name: field, message: 'Cannot be negative' })
+    if (value === undefined || value === null || Number.isNaN(value)) errors.push({ name: field, message: t('form.required') })
+    else if (value < 0) errors.push({ name: field, message: t('form.notNegative') })
   }
   if (state.stockUnits !== undefined && !Number.isInteger(state.stockUnits)) {
-    errors.push({ name: 'stockUnits', message: 'Use whole units' })
+    errors.push({ name: 'stockUnits', message: t('form.wholeUnits') })
   }
   return errors
 }
@@ -93,9 +96,9 @@ function close() {
 <template>
   <USlideover
     v-model:open="isOpen"
-    side="right"
-    :title="product ? `${product.name} ${product.packSize}` : 'Edit product'"
-    :description="product ? `${product.brand} · ${product.sku} · ${product.unitsPerCarton} units per carton` : undefined"
+    :side="endSide"
+    :title="product ? `${product.name} ${product.packSize}` : $t('products.edit')"
+    :description="product ? `${product.brand} · ${product.sku} · ${$t('products.unitsPerCarton', { n: product.unitsPerCarton })}` : undefined"
     :ui="{ content: 'max-w-md', body: 'flex flex-col' }"
   >
     <template #body>
@@ -112,16 +115,16 @@ function close() {
           color="error"
           variant="subtle"
           icon="i-lucide-circle-alert"
-          title="Changes not saved"
+          :title="$t('products.notSaved')"
           :description="saveError"
         />
 
         <fieldset class="space-y-4">
           <legend class="eyebrow mb-3">
-            Prices (PKR)
+            {{ $t('products.pricesPkr') }}
           </legend>
           <UFormField
-            label="Wholesale price per unit"
+            :label="$t('products.wholesaleUnit')"
             name="wholesaleUnitPrice"
           >
             <UInputNumber
@@ -132,7 +135,7 @@ function close() {
             />
           </UFormField>
           <UFormField
-            label="Wholesale price per carton"
+            :label="$t('products.wholesaleCarton')"
             name="wholesaleCartonPrice"
             :hint="`${product.unitsPerCarton} units`"
           >
@@ -144,7 +147,7 @@ function close() {
             />
           </UFormField>
           <UFormField
-            label="Retail price per unit"
+            :label="$t('products.retailUnit')"
             name="retailUnitPrice"
           >
             <UInputNumber
@@ -158,12 +161,12 @@ function close() {
 
         <fieldset class="space-y-4">
           <legend class="eyebrow mb-3 w-full border-t border-default pt-5">
-            Stock
+            {{ $t('products.stock') }}
           </legend>
           <UFormField
-            label="Units on hand"
+            :label="$t('products.unitsOnHand')"
             name="stockUnits"
-            :help="stockPreview ? `${stockPreview} · enter the counted total, not a change` : undefined"
+            :help="stockPreview ? $t('products.stockHelp', { preview: stockPreview }) : undefined"
           >
             <UInputNumber
               v-model="formState.stockUnits"
@@ -176,7 +179,7 @@ function close() {
         </fieldset>
 
         <p class="mt-auto text-xs text-muted">
-          If a change affects an order already sent to a retailer, the backend rechecks it at confirmation and asks the retailer to approve again.
+          {{ $t('products.recheckNote') }}
         </p>
       </UForm>
     </template>
@@ -186,13 +189,13 @@ function close() {
         <UButton
           color="neutral"
           variant="ghost"
-          label="Cancel"
+          :label="$t('common.cancel')"
           @click="close"
         />
         <UButton
           type="submit"
           form="product-edit-form"
-          label="Save changes"
+          :label="$t('products.saveChanges')"
           :loading="isSaving"
           :disabled="!hasChanges"
         />

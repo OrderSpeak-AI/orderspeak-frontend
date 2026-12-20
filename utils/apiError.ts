@@ -33,14 +33,15 @@ export class ApiError extends Error {
   }
 }
 
-const DEFAULT_MESSAGES: Record<number, string> = {
-  0: 'Unable to reach the server. Check your connection and try again.',
-  401: 'Your session has expired. Please sign in again.',
-  403: 'You do not have permission to perform this action.',
-  404: 'The requested record could not be found.',
-  409: 'This record was changed by someone else. Refresh and try again.',
-  422: 'Some of the submitted values are invalid.',
-  500: 'Something went wrong on the server. Please try again.',
+/** Translation keys for errors the backend did not describe itself. */
+const DEFAULT_MESSAGE_KEYS: Record<number, string> = {
+  0: 'errors.network',
+  401: 'errors.unauthorized',
+  403: 'errors.forbidden',
+  404: 'errors.notFound',
+  409: 'errors.conflict',
+  422: 'errors.invalid',
+  500: 'errors.server',
 }
 
 function extractDetailMessage(body: FastApiErrorBody | undefined): string | null {
@@ -51,7 +52,7 @@ function extractDetailMessage(body: FastApiErrorBody | undefined): string | null
 }
 
 function getDefaultMessage(status: number): string {
-  return DEFAULT_MESSAGES[status] ?? DEFAULT_MESSAGES[500]!
+  return translate(DEFAULT_MESSAGE_KEYS[status] ?? DEFAULT_MESSAGE_KEYS[500]!)
 }
 
 interface FetchErrorLike {

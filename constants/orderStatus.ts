@@ -13,42 +13,27 @@ export type OrderStatus = typeof ORDER_STATUSES[keyof typeof ORDER_STATUSES]
 export type StatusTone = 'neutral' | 'attention' | 'info' | 'primary' | 'success' | 'danger'
 
 interface OrderStatusMeta {
-  label: string
-  description: string
-  tone: StatusTone
+  readonly label: string
+  readonly description: string
+  readonly tone: StatusTone
+}
+
+/** Labels are read through translate() at access time, so they follow the app language. */
+function defineStatusMeta(status: OrderStatus, tone: StatusTone): OrderStatusMeta {
+  return {
+    get label() { return translate(`orderStatus.${status}.label`) },
+    get description() { return translate(`orderStatus.${status}.description`) },
+    tone,
+  }
 }
 
 export const ORDER_STATUS_META: Record<OrderStatus, OrderStatusMeta> = {
-  draft: {
-    label: 'Draft',
-    description: 'AI is preparing the order draft',
-    tone: 'neutral',
-  },
-  needs_clarification: {
-    label: 'Needs clarification',
-    description: 'Missing or ambiguous details',
-    tone: 'attention',
-  },
-  ready: {
-    label: 'Awaiting retailer',
-    description: 'Checked order sent to the retailer for approval',
-    tone: 'info',
-  },
-  confirmed: {
-    label: 'Confirmed',
-    description: 'Approved by retailer; stock reserved',
-    tone: 'primary',
-  },
-  fulfilled: {
-    label: 'Fulfilled',
-    description: 'Delivered to the retailer',
-    tone: 'success',
-  },
-  cancelled: {
-    label: 'Cancelled',
-    description: 'Cancelled; reserved stock released',
-    tone: 'danger',
-  },
+  draft: defineStatusMeta('draft', 'neutral'),
+  needs_clarification: defineStatusMeta('needs_clarification', 'attention'),
+  ready: defineStatusMeta('ready', 'info'),
+  confirmed: defineStatusMeta('confirmed', 'primary'),
+  fulfilled: defineStatusMeta('fulfilled', 'success'),
+  cancelled: defineStatusMeta('cancelled', 'danger'),
 }
 
 interface StatusToneClasses {
@@ -69,7 +54,7 @@ export const STATUS_TONE_CLASSES: Record<StatusTone, StatusToneClasses> = {
 }
 
 export const ORDER_STATUS_OPTIONS = Object.values(ORDER_STATUSES).map(status => ({
-  label: ORDER_STATUS_META[status].label,
+  get label() { return ORDER_STATUS_META[status].label },
   value: status,
 }))
 

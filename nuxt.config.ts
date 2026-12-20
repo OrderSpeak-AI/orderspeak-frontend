@@ -1,7 +1,7 @@
 // https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
 
-  modules: ['@nuxt/ui', '@nuxt/eslint', '@pinia/nuxt'],
+  modules: ['@nuxt/ui', '@nuxt/eslint', '@pinia/nuxt', '@nuxtjs/i18n'],
 
   // Dashboard is an authenticated, client-driven app; SSR adds no value here.
   ssr: false,
@@ -68,7 +68,27 @@ export default defineNuxtConfig({
     families: [
       { name: 'IBM Plex Sans', provider: 'google', weights: [400, 500, 600] },
       { name: 'IBM Plex Mono', provider: 'google', weights: [400, 500] },
+      // Urdu script; Latin text and digits keep using IBM Plex Sans.
+      { name: 'Noto Naskh Arabic', provider: 'google', weights: [400, 500, 600, 700] },
     ],
+  },
+
+  // English / Urdu. No URL prefixes: the choice is kept in a cookie and applies app-wide.
+  i18n: {
+    locales: [
+      { code: 'en', language: 'en-PK', dir: 'ltr', name: 'English', file: 'en.json' },
+      { code: 'ur', language: 'ur-PK', dir: 'rtl', name: 'اردو', file: 'ur.json' },
+    ],
+    defaultLocale: 'en',
+    strategy: 'no_prefix',
+    detectBrowserLanguage: {
+      useCookie: true,
+      cookieKey: 'orderspeak_locale',
+      redirectOn: 'root',
+      fallbackLocale: 'en',
+      alwaysRedirect: false,
+    },
+    vueI18n: './i18n.config.ts',
   },
 
 })

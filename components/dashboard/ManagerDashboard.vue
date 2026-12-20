@@ -11,6 +11,7 @@ import { toApiError } from '~/utils/apiError'
  * prices, stock and orders, so the page leads with stock levels and an in-place stock
  * update, plus the figures the manager tracks (stock, catalogue, orders, sales value).
  */
+const { t, localeProperties } = useI18n()
 const { can } = usePermissions()
 const { summary } = useDashboard()
 
@@ -32,20 +33,20 @@ function formatCount(value: number | null | undefined): string | null {
 const statCells = computed<DashboardStatCell[]>(() => {
   const cells: DashboardStatCell[] = [
     {
-      label: 'Low-stock products',
+      label: t('dashboard.manager.lowStockProducts'),
       value: formatCount(lowStockCount.value),
       needsAttention: (lowStockCount.value ?? 0) > 0,
       to: { path: '/products', query: { lowStock: '1' } },
     },
-    { label: 'Catalogue products', value: formatCount(catalogue.data.value?.total), to: '/products' },
+    { label: t('dashboard.manager.catalogueProducts'), value: formatCount(catalogue.data.value?.total), to: '/products' },
     {
-      label: 'Orders to fulfil',
+      label: t('dashboard.manager.ordersToFulfil'),
       value: formatCount(toFulfil.data.value?.total),
       to: { path: '/orders', query: { status: ORDER_STATUSES.Confirmed } },
     },
     {
-      label: 'Confirmed value',
-      unit: 'PKR',
+      label: t('dashboard.manager.confirmedValue'),
+      unit: t('common.pkr'),
       value: formatCount(summary.data.value?.confirmedOrderValue),
       to: '/orders',
     },
@@ -102,7 +103,7 @@ function handleImported(result: ProductImportResult) {
 </script>
 
 <template>
-  <AppPage title="Inventory overview">
+  <AppPage :title="$t('dashboard.manager.title')">
     <template #actions>
       <UButton
         v-if="canImport"
@@ -110,7 +111,7 @@ function handleImported(result: ProductImportResult) {
         variant="outline"
         size="sm"
         icon="i-lucide-upload"
-        label="Import CSV"
+        :label="$t('dashboard.manager.importCsv')"
         class="hidden sm:inline-flex"
         @click="openImport"
       />
@@ -118,14 +119,14 @@ function handleImported(result: ProductImportResult) {
         to="/products"
         size="sm"
         trailing-icon="i-lucide-arrow-up-right"
-        label="Open catalogue"
+        :label="$t('dashboard.manager.openCatalogue')"
       />
     </template>
 
     <div class="space-y-4">
       <SectionPanel
         v-if="summaryErrorMessage"
-        title="Overview"
+        :title="$t('dashboard.manager.overview')"
       >
         <ErrorState
           :message="summaryErrorMessage"
@@ -135,7 +136,7 @@ function handleImported(result: ProductImportResult) {
       </SectionPanel>
       <DashboardStats
         v-else
-        label="Inventory figures"
+        :label="$t('dashboard.manager.figures')"
         :cells="statCells"
       />
 
@@ -153,9 +154,9 @@ function handleImported(result: ProductImportResult) {
         <aside
           v-if="canEditProducts && isWide"
           class="min-w-0 xl:col-span-5"
-          aria-label="Update stock"
+          :aria-label="$t('stock.update')"
         >
-          <SectionPanel title="Update stock">
+          <SectionPanel :title="$t('stock.update')">
             <template
               v-if="selectedProduct"
               #actions
@@ -165,7 +166,7 @@ function handleImported(result: ProductImportResult) {
                 color="neutral"
                 variant="ghost"
                 size="xs"
-                aria-label="Close stock update"
+                :aria-label="$t('stock.close')"
                 @click="closeEditor"
               />
             </template>
@@ -177,8 +178,8 @@ function handleImported(result: ProductImportResult) {
             />
             <EmptyState
               v-else
-              title="Select a product"
-              description="Pick a product in the table to update its stock after a count."
+              :title="$t('stock.selectProduct')"
+              :description="$t('stock.selectProductHint')"
             />
           </SectionPanel>
         </aside>
@@ -188,7 +189,8 @@ function handleImported(result: ProductImportResult) {
     <USlideover
       v-if="canEditProducts"
       v-model:open="isMobileEditOpen"
-      title="Update stock"
+      :side="localeProperties.dir === 'rtl' ? 'left' : 'right'"
+      :title="$t('stock.update')"
       :ui="{ content: 'max-w-md' }"
     >
       <template #body>

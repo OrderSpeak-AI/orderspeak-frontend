@@ -66,7 +66,7 @@ watch(() => props.messages.length, async (newLength, oldLength) => {
       class="h-full overflow-y-auto bg-ink-50 px-4 py-4"
       role="log"
       aria-live="polite"
-      aria-label="Conversation messages"
+      :aria-label="$t('inbox.messagesLabel')"
       @scroll.passive="updateScrollPosition"
     >
       <section
@@ -87,10 +87,10 @@ watch(() => props.messages.length, async (newLength, oldLength) => {
 
     <UButton
       v-if="hasUnseenMessages"
-      class="absolute bottom-3 left-1/2 -translate-x-1/2 shadow-md"
+      class="absolute inset-x-0 bottom-3 mx-auto w-fit shadow-md"
       size="xs"
       icon="i-lucide-arrow-down"
-      label="New messages"
+      :label="$t('inbox.newMessages')"
       @click="scrollToBottom('smooth')"
     />
   </div>

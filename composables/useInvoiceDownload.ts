@@ -20,7 +20,7 @@ export function useInvoiceDownload() {
       await api.download(API_ROUTES.orderInvoice(order.id), `invoice-${order.orderNumber}.pdf`)
     }
     catch (error) {
-      toast.add({ title: 'Invoice download failed', description: toApiError(error).message, color: 'error' })
+      toast.add({ title: translate('orders.invoiceFailed'), description: toApiError(error).message, color: 'error' })
     }
     finally {
       downloadingOrderId.value = null

@@ -2,6 +2,7 @@
 import type { TableColumn } from '@nuxt/ui'
 import type { OrderSummary } from '~/types/order'
 
+const { t } = useI18n()
 const props = withDefaults(defineProps<{
   orders: OrderSummary[]
   /** Hides the retailer column when the table already sits on a retailer's page. */
@@ -12,16 +13,16 @@ const props = withDefaults(defineProps<{
 
 const { downloadingOrderId, downloadInvoice } = useInvoiceDownload()
 
-const RIGHT_ALIGNED = { class: { th: 'text-right', td: 'text-right' } }
+const RIGHT_ALIGNED = { class: { th: 'text-end', td: 'text-end' } }
 
 const columns = computed<TableColumn<OrderSummary>[]>(() => [
-  { accessorKey: 'orderNumber', header: 'Order' },
-  ...(props.isCustomerHidden ? [] : [{ accessorKey: 'customerName', header: 'Retailer' }]),
-  { accessorKey: 'status', header: 'Status' },
-  { accessorKey: 'itemCount', header: 'Items', meta: RIGHT_ALIGNED },
-  { accessorKey: 'total', header: 'Total (PKR)', meta: RIGHT_ALIGNED },
-  { accessorKey: 'createdAt', header: 'Placed', meta: RIGHT_ALIGNED },
-  { id: 'invoice', header: () => h('span', { class: 'sr-only' }, 'Invoice'), meta: { class: { th: 'w-12', td: 'w-12 text-right' } } },
+  { accessorKey: 'orderNumber', header: t('orders.columns.order') },
+  ...(props.isCustomerHidden ? [] : [{ accessorKey: 'customerName', header: t('orders.columns.retailer') }]),
+  { accessorKey: 'status', header: t('orders.columns.status') },
+  { accessorKey: 'itemCount', header: t('orders.columns.items'), meta: RIGHT_ALIGNED },
+  { accessorKey: 'total', header: t('orders.columns.totalPkr'), meta: RIGHT_ALIGNED },
+  { accessorKey: 'createdAt', header: t('orders.columns.placed'), meta: RIGHT_ALIGNED },
+  { id: 'invoice', header: () => h('span', { class: 'sr-only' }, t('orders.invoice')), meta: { class: { th: 'w-12', td: 'w-12 text-end' } } },
 ])
 </script>
 
@@ -52,7 +53,7 @@ const columns = computed<TableColumn<OrderSummary>[]>(() => [
       <span
         v-if="row.original.total === null"
         class="text-muted"
-      >Pending</span>
+      >{{ $t('orders.pending') }}</span>
       <span
         v-else
         class="figure font-medium text-highlighted"
@@ -74,7 +75,7 @@ const columns = computed<TableColumn<OrderSummary>[]>(() => [
         color="neutral"
         variant="ghost"
         :loading="downloadingOrderId === row.original.id"
-        :aria-label="`Download invoice for ${row.original.orderNumber}`"
+        :aria-label="$t('orders.downloadInvoiceFor', { number: row.original.orderNumber })"
         @click="downloadInvoice(row.original)"
       />
     </template>
@@ -100,16 +101,16 @@ const columns = computed<TableColumn<OrderSummary>[]>(() => [
           <span
             v-else
             class="ms-auto text-sm text-muted"
-          >Pending</span>
+          >{{ $t('orders.pending') }}</span>
         </span>
         <span class="mt-1 flex items-center gap-2 text-[13px] text-muted">
           <template v-if="isCustomerHidden">
             <span class="figure min-w-0 flex-1 truncate text-default">{{ formatDateTime(order.createdAt) }}</span>
-            <span class="figure shrink-0">{{ order.itemCount }} {{ order.itemCount === 1 ? 'item' : 'items' }}</span>
+            <span class="figure shrink-0">{{ translatePlural('units.item', order.itemCount) }}</span>
           </template>
           <template v-else>
             <span class="min-w-0 flex-1 truncate text-default">{{ order.customerName }}</span>
-            <span class="figure shrink-0">{{ order.itemCount }} {{ order.itemCount === 1 ? 'item' : 'items' }} · {{ formatShortRelativeTime(order.createdAt) }}</span>
+            <span class="figure shrink-0">{{ translatePlural('units.item', order.itemCount) }} · {{ formatShortRelativeTime(order.createdAt) }}</span>
           </template>
         </span>
       </NuxtLink>

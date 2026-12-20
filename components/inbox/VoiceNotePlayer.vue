@@ -1,4 +1,5 @@
 <script setup lang="ts">
+const { t } = useI18n()
 const props = defineProps<{
   audioUrl: string | null
   /** Duration reported by the backend; used until the audio metadata loads */
@@ -21,8 +22,8 @@ const progressPercent = computed(() => {
   return Math.min(100, (currentTime.value / duration.value) * 100)
 })
 const buttonLabel = computed(() => {
-  if (isUnavailable.value) return 'Voice note unavailable'
-  return isPlaying.value ? 'Pause voice note' : 'Play voice note'
+  if (isUnavailable.value) return t('voice.unavailable')
+  return isPlaying.value ? t('voice.pause') : t('voice.play')
 })
 
 async function togglePlayback() {
@@ -68,7 +69,7 @@ onBeforeUnmount(() => {
       type="button"
       class="flex size-7 shrink-0 items-center justify-center rounded-full bg-primary text-white transition-colors hover:bg-petrol-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:cursor-not-allowed disabled:bg-ink-300"
       :aria-label="buttonLabel"
-      :title="isUnavailable ? 'Recording unavailable' : undefined"
+      :title="isUnavailable ? $t('voice.recordingUnavailable') : undefined"
       :disabled="isUnavailable"
       @click="togglePlayback"
     >
@@ -82,7 +83,7 @@ onBeforeUnmount(() => {
     <div
       class="h-1 w-28 overflow-hidden rounded-full bg-ink-200 sm:w-40"
       role="progressbar"
-      aria-label="Playback progress"
+      :aria-label="$t('voice.progress')"
       :aria-valuenow="Math.round(progressPercent)"
       aria-valuemin="0"
       aria-valuemax="100"

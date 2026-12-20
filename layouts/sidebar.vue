@@ -27,7 +27,7 @@ function openMobileNav() {
         <button
           type="button"
           class="-ms-1.5 flex size-9 items-center justify-center rounded-md hover:bg-white/6"
-          aria-label="Open navigation"
+          :aria-label="$t('nav.open')"
           @click="openMobileNav"
         >
           <UIcon

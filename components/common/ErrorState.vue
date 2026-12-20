@@ -4,7 +4,7 @@ withDefaults(defineProps<{
   message: string
   isRetrying?: boolean
 }>(), {
-  title: 'Could not load data',
+  title: undefined,
   isRetrying: false,
 })
 
@@ -23,7 +23,7 @@ defineEmits<{
       class="mb-1 size-5 text-error"
     />
     <p class="text-sm font-medium text-highlighted">
-      {{ title }}
+      {{ title ?? $t('common.couldNotLoad') }}
     </p>
     <p class="max-w-xs text-xs text-muted">
       {{ message }}
@@ -34,7 +34,7 @@ defineEmits<{
       color="neutral"
       variant="outline"
       icon="i-lucide-refresh-cw"
-      label="Try again"
+      :label="$t('common.tryAgain')"
       :loading="isRetrying"
       @click="$emit('retry')"
     />

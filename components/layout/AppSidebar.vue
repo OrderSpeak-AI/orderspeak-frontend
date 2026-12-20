@@ -4,7 +4,7 @@
       <NuxtLink
         to="/"
         class="flex items-center gap-2 rounded-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white/70"
-        aria-label="OrderSpeak AI, dashboard"
+        :aria-label="$t('nav.homeLink')"
       >
         <AppLogo class="size-6 text-white" />
         <span class="text-[15px] font-semibold tracking-tight">

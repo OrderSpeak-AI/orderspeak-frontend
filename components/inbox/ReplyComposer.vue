@@ -44,13 +44,14 @@ function handleKeydown(event: KeyboardEvent) {
       v-if="canReply && suggestions.length > 0"
       class="mb-2 flex flex-wrap items-center gap-1.5"
     >
-      <span class="text-xs text-muted">Suggested:</span>
+      <span class="text-xs text-muted">{{ $t('inbox.suggested') }}</span>
       <button
         v-for="suggestion in suggestions"
         :key="suggestion"
         type="button"
-        class="max-w-full truncate rounded-md border border-ochre-200 bg-ochre-50 px-2 py-1 text-left text-xs text-ochre-800 transition-colors hover:border-ochre-300 hover:bg-ochre-100 focus-visible:outline-2 focus-visible:outline-primary"
+        class="max-w-full truncate rounded-md border border-ochre-200 bg-ochre-50 px-2 py-1 text-start text-xs text-ochre-800 transition-colors hover:border-ochre-300 hover:bg-ochre-100 focus-visible:outline-2 focus-visible:outline-primary"
         :title="suggestion"
+        dir="auto"
         @click="applySuggestion(suggestion)"
       >
         {{ suggestion }}
@@ -65,21 +66,22 @@ function handleKeydown(event: KeyboardEvent) {
         autoresize
         :maxlength="MAX_LENGTH"
         :disabled="!canReply"
-        :placeholder="canReply ? 'Reply to the retailer…' : 'You do not have permission to reply'"
-        aria-label="Reply to the retailer"
+        :placeholder="canReply ? $t('inbox.replyPlaceholder') : $t('inbox.noReplyPermission')"
+        :aria-label="$t('inbox.replyLabel')"
+        dir="auto"
         class="min-w-0 flex-1"
         @keydown="handleKeydown"
       />
       <UButton
         type="submit"
         icon="i-lucide-send-horizontal"
-        label="Send"
+        :label="$t('inbox.send')"
         :loading="isSending"
         :disabled="!canSend"
       />
     </div>
     <p class="mt-1.5 text-[11px] text-muted">
-      Enter to send, Shift + Enter for a new line. Only the retailer can confirm an order.
+      {{ $t('inbox.replyHint') }}
     </p>
   </form>
 </template>

@@ -18,6 +18,7 @@
   "dependencies": {
     "@iconify-json/lucide": "^1.2.168",
     "@nuxt/ui": "3.3.7",
+    "@nuxtjs/i18n": "^9.5.6",
     "@pinia/nuxt": "^1.0.4",
     "@supabase/supabase-js": "^2.120.1",
     "nuxt": "^3.21.11",

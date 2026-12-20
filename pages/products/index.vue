@@ -72,7 +72,7 @@ const resultMeta = computed(() => {
   const { page, pageSize, total, items } = data.value
   if (total === 0) return '0 products'
   const firstIndex = (page - 1) * pageSize + 1
-  return `${formatNumber(firstIndex)}–${formatNumber(firstIndex + items.length - 1)} of ${formatNumber(total)}`
+  return translate('common.range', { start: formatNumber(firstIndex), end: formatNumber(firstIndex + items.length - 1), total: formatNumber(total) })
 })
 
 // Editing
@@ -103,7 +103,7 @@ function handleImported(result: ProductImportResult) {
 </script>
 
 <template>
-  <AppPage title="Products & Inventory">
+  <AppPage :title="$t('nav.products.label')">
     <template #actions>
       <span
         v-if="!canEdit"
@@ -113,13 +113,13 @@ function handleImported(result: ProductImportResult) {
           name="i-lucide-eye"
           class="size-3.5"
         />
-        View only
+        {{ $t('products.viewOnly') }}
       </span>
       <UButton
         v-if="canImport"
         size="sm"
         icon="i-lucide-upload"
-        label="Import CSV"
+        :label="$t('dashboard.manager.importCsv')"
         @click="openImport"
       />
     </template>
@@ -128,18 +128,18 @@ function handleImported(result: ProductImportResult) {
       <UInput
         v-model="searchInput"
         icon="i-lucide-search"
-        placeholder="Search name, brand, SKU or category"
-        aria-label="Search products"
+        :placeholder="$t('products.searchAll')"
+        :aria-label="$t('products.searchShort')"
         class="w-full sm:w-80"
       />
       <div
         role="group"
-        aria-label="Filter by stock"
+        :aria-label="$t('products.filterByStock')"
         class="flex gap-1"
       >
         <button
-          v-for="option in [{ label: 'All products', value: false }, { label: 'Low stock', value: true }]"
-          :key="option.label"
+          v-for="option in [{ label: $t('stock.allProducts'), value: false }, { label: $t('stock.status.low'), value: true }]"
+          :key="String(option.value)"
           type="button"
           class="flex h-8 shrink-0 items-center gap-1.5 rounded-md border px-2.5 text-[13px] font-medium whitespace-nowrap transition-colors focus-visible:outline-2 focus-visible:outline-primary"
           :class="isLowStockOnly === option.value
@@ -159,7 +159,7 @@ function handleImported(result: ProductImportResult) {
     </div>
 
     <SectionPanel
-      title="Catalogue"
+      :title="$t('products.catalogue')"
       :meta="resultMeta"
       is-flush
     >
@@ -190,10 +190,10 @@ function handleImported(result: ProductImportResult) {
 
       <EmptyState
         v-else-if="products.length === 0"
-        :title="hasActiveFilters ? (isLowStockOnly && !searchFilter ? 'Stock levels are healthy' : 'No products match') : 'No products yet'"
+        :title="hasActiveFilters ? (isLowStockOnly && !searchFilter ? $t('products.healthy') : $t('products.noMatch')) : $t('products.noneYet')"
         :description="hasActiveFilters
-          ? (isLowStockOnly && !searchFilter ? 'No product is below its low-stock level.' : 'Try another search term or filter.')
-          : 'Import your catalogue from a CSV file to get started.'"
+          ? (isLowStockOnly && !searchFilter ? $t('products.healthyHint') : $t('products.noMatchHint'))
+          : $t('products.noneYetHint')"
       >
         <template #actions>
           <UButton
@@ -201,14 +201,14 @@ function handleImported(result: ProductImportResult) {
             size="sm"
             color="neutral"
             variant="outline"
-            label="Clear filters"
+            :label="$t('common.clearFilters')"
             @click="clearFilters"
           />
           <UButton
             v-else-if="canImport"
             size="sm"
             icon="i-lucide-upload"
-            label="Import CSV"
+            :label="$t('dashboard.manager.importCsv')"
             @click="openImport"
           />
         </template>
