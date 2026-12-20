@@ -117,6 +117,23 @@ Orders in `draft` or `needs_clarification` have `total: null` (shown as "Pending
 
 Write endpoints (replies, fulfil/cancel, stock/price updates, CSV import, invoice download) will be added with their modules.
 
+## WhatsApp Cloud API (test setup, for the backend)
+
+A Meta app with the WhatsApp use case exists for the hackathon demo. The frontend never talks to WhatsApp; FastAPI does.
+
+| | Value |
+|---|---|
+| Meta app | OrderSpeak AI Demo (App ID `3736495976514621`) |
+| Business portfolio | ID `303772483851266` (unverified; fine for the test number) |
+| Test number | +1 555 655 5735 (can message up to 5 verified recipient numbers) |
+| Phone number ID | `1509134798947423` |
+| WhatsApp Business Account ID | `29741189288876383` |
+
+Still to do on the backend side:
+- **Access token:** the token generated on the API Setup page expires after 24 hours. Create a System User token in Business Settings for anything longer. Keep it, and the app secret, in backend env only, never in this repo.
+- **Webhook:** set the callback URL and verify token under WhatsApp → Configuration once FastAPI has a public endpoint, and subscribe to `messages`.
+- **Access:** ask the app owner to add you under App roles → Roles rather than sharing a login.
+
 ## Design system
 
 Tokens live in `assets/css/main.css` (palettes, surfaces, type, layout) and `app.config.ts` (Nuxt UI component styling). Light theme only.
