@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <!-- OrderSpeak AI mark: speech bubble with waveform bars, on the brand night background -->
+  <rect width="32" height="32" rx="7" fill="#034541"/>
+  <g transform="translate(4 4.5)">
+    <path d="M5 2.5h14A2.5 2.5 0 0 1 21.5 5v10a2.5 2.5 0 0 1-2.5 2.5h-8.5l-4.25 3.75V17.5H5A2.5 2.5 0 0 1 2.5 15V5A2.5 2.5 0 0 1 5 2.5Z" fill="#a8f0cb"/>
+    <rect x="7" y="8" width="2" height="4" rx="1" fill="#034541"/>
+    <rect x="11" y="6" width="2" height="8" rx="1" fill="#034541"/>
+    <rect x="15" y="7.5" width="2" height="5" rx="1" fill="#b87524"/>
+  </g>
+</svg>

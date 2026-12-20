@@ -17,6 +17,14 @@ export default defineNuxtConfig({
         { name: 'description', content: 'OrderSpeak AI distributor dashboard' },
         // viewport-fit=cover exposes safe-area insets for the mobile tab bar.
         { name: 'viewport', content: 'width=device-width, initial-scale=1, viewport-fit=cover' },
+        { name: 'theme-color', content: '#034541' },
+      ],
+      link: [
+        // .ico (32 px) for older browsers; SVG wins where supported.
+        { rel: 'icon', href: '/favicon.ico', sizes: '32x32' },
+        { rel: 'icon', href: '/favicon.svg', type: 'image/svg+xml' },
+        { rel: 'apple-touch-icon', href: '/apple-touch-icon.png' },
+        { rel: 'manifest', href: '/site.webmanifest' },
       ],
     },
   },
