@@ -134,6 +134,14 @@ Still to do on the backend side:
 - **Webhook:** set the callback URL and verify token under WhatsApp → Configuration once FastAPI has a public endpoint, and subscribe to `messages`.
 - **Access:** ask the app owner to add you under App roles → Roles rather than sharing a login.
 
+## Guided tour
+
+A step-by-step tour (driver.js, MIT) walks new users through the dashboard, inbox, orders, products and customers, with steps that depend on the role. It starts by itself the first time each user opens the dashboard, and **Take the tour** in the account menu runs it again at any time.
+
+- Steps live in `composables/useProductTour.ts`. Each names its page and a `data-tour="…"` element. Steps whose element is hidden at the current screen size are skipped.
+- Finishing, closing or pressing Escape stores `orderspeak:tour-seen:v1:<user id>` in localStorage. Delete that key (or use the menu item) to see it again, for example before recording a demo.
+- Text is under `tour.*` in the locale files.
+
 ## Languages (English and Urdu)
 
 The whole app is available in English and Urdu, via `@nuxtjs/i18n`. The language button in the top bar and on the sign-in page switches between them. The choice is kept in the `orderspeak_locale` cookie.

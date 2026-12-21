@@ -136,6 +136,7 @@ const conversationsErrorMessage = computed(() => conversationsQuery.error.value?
         :aria-label="$t('inbox.conversations')"
       >
         <ConversationList
+          data-tour="inbox-list"
           :conversations="conversations"
           :selected-id="selectedId"
           :is-loading="conversationsQuery.status.value === 'pending'"
@@ -234,11 +235,13 @@ const conversationsErrorMessage = computed(() => conversationsQuery.error.value?
           <MessageList
             v-else
             :key="selectedId"
+            data-tour="inbox-thread"
             :messages="messages"
           />
 
           <ReplyComposer
             :key="selectedId"
+            data-tour="inbox-reply"
             :send-reply="sendReply"
             :is-sending="isSending"
             :can-reply="canReply"
@@ -252,6 +255,7 @@ const conversationsErrorMessage = computed(() => conversationsQuery.error.value?
         v-if="selectedId && !isUnknownConversation"
         class="hidden min-h-0 w-[22rem] shrink-0 flex-col border-s border-default xl:flex"
         :aria-label="$t('draft.title')"
+        data-tour="inbox-draft"
       >
         <div class="flex h-14 shrink-0 items-center border-b border-default px-4">
           <h2 class="text-sm font-semibold text-highlighted">

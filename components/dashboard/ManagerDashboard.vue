@@ -136,6 +136,7 @@ function handleImported(result: ProductImportResult) {
       </SectionPanel>
       <DashboardStats
         v-else
+        data-tour="dashboard-stats"
         :label="$t('dashboard.manager.figures')"
         :cells="statCells"
       />
@@ -144,6 +145,7 @@ function handleImported(result: ProductImportResult) {
         <div class="min-w-0 xl:col-span-7">
           <StockLevels
             ref="stockLevels"
+            data-tour="dashboard-stock"
             :selected-id="isWide ? selectedProduct?.id ?? null : null"
             :low-stock-count="lowStockCount"
             @select="selectProduct"

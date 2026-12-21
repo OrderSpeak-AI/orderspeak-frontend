@@ -16,6 +16,7 @@ const sessionStore = useSessionStore()
 const { isMockMode } = useApi()
 const { $auth } = useNuxtApp()
 const { t, locale, setLocale } = useI18n()
+const tour = useProductTour()
 
 const roleLabel = computed(() => (sessionStore.user ? ROLE_LABELS[sessionStore.user.role] : ''))
 
@@ -27,6 +28,7 @@ const menuItems = computed<DropdownMenuItem[][]>(() => {
       icon: 'i-lucide-languages',
       onSelect: () => void setLocale(locale.value === 'ur' ? 'en' : 'ur'),
     },
+    { label: t('tour.replay'), icon: 'i-lucide-map', onSelect: () => void tour.start() },
     { label: t('account.signOut'), icon: 'i-lucide-log-out', onSelect: () => void $auth.signOut() },
   ]
   if (!isMockMode) return [accountItems]

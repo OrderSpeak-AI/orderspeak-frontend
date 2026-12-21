@@ -117,6 +117,7 @@ function handleImported(result: ProductImportResult) {
       </span>
       <UButton
         v-if="canImport"
+        data-tour="products-import"
         size="sm"
         icon="i-lucide-upload"
         :label="$t('dashboard.manager.importCsv')"
@@ -159,6 +160,7 @@ function handleImported(result: ProductImportResult) {
     </div>
 
     <SectionPanel
+      data-tour="products-list"
       :title="$t('products.catalogue')"
       :meta="resultMeta"
       is-flush

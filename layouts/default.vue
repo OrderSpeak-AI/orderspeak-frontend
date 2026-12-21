@@ -3,6 +3,17 @@ import { useSessionStore } from '~/stores/session'
 
 /** Current shell: petrol top navigation bar. */
 const sessionStore = useSessionStore()
+const route = useRoute()
+const tour = useProductTour()
+
+// First visit to the dashboard for each user: start the tour once. Replay is in the account menu.
+watch(
+  () => [sessionStore.user?.id, route.path] as const,
+  ([userId, path]) => {
+    if (userId && path === '/' && !tour.isRunning.value && !tour.hasSeenTour()) void tour.start()
+  },
+  { immediate: true },
+)
 </script>
 
 <template>

@@ -76,6 +76,7 @@ const resultMeta = computed(() => {
     </div>
 
     <SectionPanel
+      data-tour="customers-list"
       :title="$t('customers.retailers')"
       :meta="resultMeta"
       is-flush

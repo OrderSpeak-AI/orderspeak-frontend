@@ -445,6 +445,86 @@
     "today": "Today",
     "yesterday": "Yesterday"
   },
+  "tour": {
+    "back": "Back",
+    "done": "Finish",
+    "next": "Next",
+    "replay": "Take the tour",
+    "steps": {
+      "account": {
+        "body": "Sign out here, or take this tour again any time.",
+        "title": "Your account"
+      },
+      "customers": {
+        "body": "Every shop that orders from you, with their order history and conversation.",
+        "title": "Your retailers"
+      },
+      "done": {
+        "body": "New voice notes appear in the Inbox as they arrive.",
+        "title": "You’re all set"
+      },
+      "inboxDraft": {
+        "body": "What the assistant understood: matched products, quantities and open questions. Prices and stock come from the system.",
+        "title": "The order draft"
+      },
+      "inboxList": {
+        "body": "Every WhatsApp conversation, newest first. The badge shows where each order stands.",
+        "title": "Retailer conversations"
+      },
+      "inboxReply": {
+        "body": "Reply when the assistant needs a hand, for example to ask which size they meant. Only the retailer can confirm the order.",
+        "title": "Help with clarifications"
+      },
+      "inboxThread": {
+        "body": "Play the retailer’s voice note and read its transcript next to the assistant’s replies.",
+        "title": "Voice notes, transcribed"
+      },
+      "language": {
+        "body": "Switch the whole dashboard between English and Urdu.",
+        "title": "اردو یا English"
+      },
+      "navigation": {
+        "body": "Dashboard, Inbox, Orders, Products and Customers. The Inbox shows a count when retailers are waiting.",
+        "title": "Five sections"
+      },
+      "orderFilters": {
+        "body": "Search by order number or shop, or filter by status.",
+        "title": "Find any order"
+      },
+      "orderList": {
+        "body": "Open an order to see its items, download the invoice, or mark it fulfilled once delivered.",
+        "title": "All orders"
+      },
+      "productsEdit": {
+        "body": "Use the pencil on any row to change prices or the counted stock. The assistant quotes from these figures.",
+        "title": "Prices and stock"
+      },
+      "productsImport": {
+        "body": "Upload a CSV to add or update many products at once, matched by SKU.",
+        "title": "Import a price list"
+      },
+      "productsView": {
+        "body": "Products with their wholesale and retail prices and current stock. The inventory manager keeps these up to date.",
+        "title": "The catalogue"
+      },
+      "requests": {
+        "body": "Orders still being worked out with retailers, with the ones that need a clarification first.",
+        "title": "Incoming requests"
+      },
+      "stats": {
+        "body": "The numbers that matter for your role. Click any of them to open the matching list.",
+        "title": "Today at a glance"
+      },
+      "stockLevels": {
+        "body": "Every product with what is on hand. Low stock is flagged. Select a product to update its count.",
+        "title": "Stock levels"
+      },
+      "welcome": {
+        "body": "Retailers send WhatsApp voice notes and messages. The assistant turns them into order drafts, and your team follows them through to delivery. This short tour shows where everything is.",
+        "title": "Welcome to OrderSpeak AI"
+      }
+    }
+  },
   "units": {
     "carton": "{n} carton | {n} cartons",
     "ctnShort": "{n} ctn",

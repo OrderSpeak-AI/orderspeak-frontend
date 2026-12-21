@@ -18,6 +18,7 @@ const { items, isActive, getCount } = useNavigation()
 
       <nav
         :aria-label="$t('nav.main')"
+        data-tour="main-nav"
         class="hidden h-full lg:block"
       >
         <ul class="flex h-full items-stretch">
@@ -49,8 +50,13 @@ const { items, isActive, getCount } = useNavigation()
       </nav>
 
       <div class="ms-auto flex items-center gap-2">
-        <LocaleSwitch tone="onDark" />
-        <AppUserMenu placement="topbar" />
+        <LocaleSwitch
+          tone="onDark"
+          data-tour="locale-switch"
+        />
+        <div data-tour="account-menu">
+          <AppUserMenu placement="topbar" />
+        </div>
       </div>
     </div>
   </header>

@@ -6,6 +6,7 @@ const { items, isActive, getCount } = useNavigation()
 <template>
   <nav
     :aria-label="$t('nav.main')"
+    data-tour="main-nav"
     class="shrink-0 border-t border-default bg-default pb-[env(safe-area-inset-bottom)] lg:hidden"
   >
     <ul class="mx-auto grid h-14 max-w-xl grid-cols-5">

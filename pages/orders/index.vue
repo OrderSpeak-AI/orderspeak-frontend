@@ -96,7 +96,10 @@ const resultMeta = computed(() => {
       />
     </template>
 
-    <div class="mb-3 flex flex-col gap-2.5 md:flex-row md:items-center">
+    <div
+      class="mb-3 flex flex-col gap-2.5 md:flex-row md:items-center"
+      data-tour="orders-filters"
+    >
       <UInput
         v-model="searchInput"
         icon="i-lucide-search"
@@ -144,6 +147,7 @@ const resultMeta = computed(() => {
     </div>
 
     <SectionPanel
+      data-tour="orders-list"
       :title="$t('orders.all')"
       :meta="resultMeta"
       is-flush

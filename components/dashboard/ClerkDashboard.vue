@@ -107,6 +107,7 @@ function getErrorMessage(error: Ref<unknown>): string | null {
 
     <div class="space-y-4">
       <DashboardStats
+        data-tour="dashboard-stats"
         :label="$t('dashboard.clerk.figures')"
         :cells="statCells"
       />
@@ -115,6 +116,7 @@ function getErrorMessage(error: Ref<unknown>): string | null {
         <div class="min-w-0 space-y-4 xl:col-span-7">
           <RequestList
             ref="requestList"
+            data-tour="dashboard-requests"
             :is-wide="isWide"
             :conversations="conversations.data.value ?? null"
             :selected-id="selectedId"
